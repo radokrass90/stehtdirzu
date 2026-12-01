@@ -44,6 +44,10 @@ Kindergeld und Kinderzuschlag bei der Familienkasse, Wohngeld bei der Wohngeldst
 ### Werden meine Angaben gespeichert?
 Nein. Es gibt keine Anmeldung, und nichts wird verschickt. Deine Antworten bleiben nur im Browser auf deinem Gerät.
 
+## Betreiber
+
+AKRK Webs, Unterföhring · [Impressum](https://stehtdirzu.de/impressum/) · [Datenschutz](https://stehtdirzu.de/datenschutz/)
+
 ## Offizielle Stellen
 
 - Familienkasse (Kindergeld, Kinderzuschlag): https://www.arbeitsagentur.de/familie-und-kinder
