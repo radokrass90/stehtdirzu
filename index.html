@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steht dir zu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: einfache Sprache, Du-Form, ruhig und ermutigend – eine Sache auf einmal
+   IDEA: ein freundlicher Fragebogen am Amtsschalter, aber ohne Amt: eine Frage pro Karte
+   PICTURE: die Fragekarte selbst mit großen Antwort-Knöpfen; am Ende eine große Zahl auf Gelb
+   COLOUR and TYPE: Weiß, Tinte #101418, Gelb #ffd84a nur für Fortschritt und Ergebnis; Manrope groß
+   LAYOUT: eine schmale Spalte (max. 640px), Fortschritt oben, Zurück/Weiter unten, nichts daneben */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#56626d,#a2adb7);
+--line:light-dark(#dfe4e8,#2a343e);--card:light-dark(#f5f7f9,#171d23);--field:light-dark(#ffffff,#0c1014);
+--y:#ffd84a;--good:light-dark(#1d6b45,#72d6a3);--warn:light-dark(#9a3b12,#ffae7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 48px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.01em;margin-bottom:22px}
+.brand .tld{color:var(--mute);font-weight:600;margin-left:-10px}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--y);color:#101418;font-size:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--mute);font-weight:600}
+.bar{height:10px;border-radius:5px;background:var(--line);margin:10px 0 28px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--y);border-radius:5px;transition:width .3s ease}
+h1{font-size:clamp(32px,6vw,44px);line-height:1.08;margin:0 0 12px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:22px;margin:0 0 10px;font-weight:800}
+.hint{color:var(--mute);margin:0 0 22px;font-size:17px}
+button{font:inherit;color:inherit;cursor:pointer}
+.big{display:grid;gap:12px}
+.pick{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:14px 18px;text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--card);font-weight:700;font-size:19px}
+.pick small{display:block;font-weight:400;font-size:15px;color:var(--mute)}
+.pick[aria-pressed=true]{border-color:var(--ink);background:var(--field)}
+.pick[aria-pressed=true]::after{content:"";flex:none;margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='%23101418' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+::selection{background:var(--y);color:#101418}
+input,select{caret-color:var(--ink);accent-color:var(--ink)}
+.money input{font-variant-numeric:tabular-nums}
+.money input[aria-invalid=true]{border-color:var(--warn)}
+.err{display:flex;gap:10px;align-items:flex-start;margin:4px 0 0;padding:12px 14px;border:2px solid var(--warn);border-radius:12px;color:var(--warn);font-weight:700;font-size:16px}
+.err[hidden]{display:none}
+.step svg{display:block;margin:auto}
+h1:focus{outline:none}
+.pick:hover{border-color:var(--mute)}
+.cnt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px 12px 18px;border:2px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
+.cnt b{font-size:18px}.cnt small{display:block;color:var(--mute);font-size:15px;font-weight:400}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--field);font-size:24px;font-weight:700;line-height:1}
+.step output{width:36px;text-align:center;font-size:22px;font-weight:800}
+.money{position:relative;margin-bottom:12px}
+.money input{width:100%;font:inherit;font-size:28px;font-weight:800;min-height:68px;padding:10px 64px 10px 18px;border:2px solid var(--line);border-radius:14px;background:var(--field);color:var(--ink)}
+.money span{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:700;color:var(--mute)}
+.lbl{display:block;font-weight:700;margin:18px 0 8px}
+.lbl:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chip{min-height:44px;padding:8px 16px;border:2px solid var(--line);background:var(--card);border-radius:999px;font-weight:700;font-size:16px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{width:100%;font:inherit;min-height:52px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink)}
+.link{background:none;border:0;padding:8px 0;min-height:44px;text-decoration:underline;color:var(--mute);font-size:16px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.nav{display:flex;gap:12px;margin-top:30px}
+.go{flex:1;min-height:60px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:800;font-size:20px}
+.back{min-height:60px;padding:0 20px;border:2px solid var(--line);border-radius:14px;background:none;font-weight:700}
+.skip{display:block;margin:12px auto 0}
+.hero{background:var(--y);color:#101418;border-radius:18px;padding:24px 22px;margin-bottom:18px}
+.hero p{margin:0;font-weight:700}
+.num{font-size:clamp(52px,13vw,76px);font-weight:800;line-height:1;letter-spacing:-.03em;margin:8px 0;white-space:nowrap}
+.hero .s{font-weight:600;font-size:16px}
+.box{border:2px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:18px}
+.list li:first-child{border-top:0}
+.list b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.todo{margin:0;padding:0;list-style:none;counter-reset:t}
+.todo li{counter-increment:t;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:10px 0;align-items:start}
+.todo li::before{content:counter(t);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800}
+.todo strong{display:block}.todo span{color:var(--mute);font-size:16px}
+.todo a{color:var(--ink)}
+.tip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tip:first-of-type{border-top:0}
+.dot{width:14px;height:14px;border-radius:50%;margin-top:7px}
+.ok{color:var(--good)}.bad{color:var(--warn)}
+.small{font-size:15px;color:var(--mute)}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details ul{padding-left:20px;font-size:15px;color:var(--mute)}
+.again{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.card{animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="brand"><span class="mark" aria-hidden="true">€</span>stehtdirzu<span class="tld">.de</span></header>
+  <div id="app"></div>
+</main>
+<script>
+{
+/* ---------- Werte 2026 ---------- */
+const KG=259, KIZ=297;
+const HB=[[361,408,456,511,562,615,677],[437,493,551,619,680,745,820],[521,587,657,737,809,887,975],[608,686,766,858,946,1035,1139],[694,782,875,982,1080,1183,1302]];
+const HB_PLUS=[82,94,106,119,129,149,163];
+const A=[0.04,0.03,0.02,0.01,0,-0.01,-0.02,-0.03,-0.04,-0.06,-0.09,-0.12];
+const B=[4.797e-4,3.571e-4,2.917e-4,2.163e-4,1.907e-4,1.722e-4,1.592e-4,1.583e-4,1.376e-4,1.249e-4,1.141e-4,1.107e-4];
+const C=[4.08e-5,3.04e-5,2.45e-5,1.76e-5,1.72e-5,1.66e-5,1.65e-5,1.65e-5,1.66e-5,1.66e-5,1.96e-5,2.21e-5];
+const MMIN=[54,67,79,92,103,103,115,128,140,152,187,298];
+const YMIN=[396,679,906,1132,1358,1585,1811,2037,2264,2490,2717,2943];
+const HEIZ=[110.40,142.60,170.20,197.80,225.40], HEIZ_PLUS=27.60;
+const KLIMA=[19.20,24.80,29.60,34.40,39.20], KLIMA_PLUS=4.80;
+const STROM_RW=[1500,2300,2900,3400,3900], STROM_CT=32, STROM_GP=12;
+const by5=(arr,plus,n)=>n<=5?arr[n-1]:arr[4]+(n-5)*plus;
+const v=x=>Math.max(0,Number(x)||0);
+
+function freibetrag(b,kids){const cap=kids?1500:1200;
+  return Math.min(b,100)+0.2*Math.max(0,Math.min(b,520)-100)+0.3*Math.max(0,Math.min(b,1000)-520)+0.1*Math.max(0,Math.min(b,cap)-1000)}
+function regel(a){return a<6?357:a<14?390:a<18?471:451}
+function mehrAE(kids){const m=kids.filter(a=>a<18);if(!m.length)return 0;
+  const u7=m.filter(a=>a<7).length,u16=m.filter(a=>a<16).length;
+  const p36=((m.length===1&&u7===1)||((m.length===2||m.length===3)&&u16===m.length))?0.36:0;
+  return 563*Math.min(0.6,Math.max(p36,0.12*m.length))}
+
+function calc(s){
+  const ad=s.ad,kids=s.kids.map(v),n=Math.min(12,ad+kids.length);
+  const brutto=v(s.brutto),netto=v(s.netto),sonst=v(s.sonst),kalt=v(s.kalt),heiz=v(s.heiz),stufe=Math.min(7,Math.max(1,+s.stufe||1));
+  const ae=ad===1&&kids.some(a=>a<18),kg=KG*kids.length;
+  const rsE=ad===1?563:1012,rsK=kids.reduce((t,a)=>t+regel(a),0),mb=ae?mehrAE(kids):0;
+  const bedarf=rsE+rsK+mb+kalt+heiz,fb=freibetrag(brutto,kids.length>0),eigen=Math.max(0,netto-fb)+sonst;
+  const bg=Math.max(0,Math.round(bedarf-eigen-kg));
+  const H=by5(HB.map(r=>r[stufe-1]),HB_PLUS[stufe-1],n)+by5(KLIMA,KLIMA_PLUS,n);
+  const M=Math.max(MMIN[n-1],Math.min(kalt,H)+by5(HEIZ,HEIZ_PLUS,n));
+  const aeFrei=ad===1?110*kids.filter(a=>a<18).length:0;
+  let Y=Math.max(0,brutto-(brutto>0?102.5:0))*0.7+sonst-aeFrei; Y=Math.max(YMIN[n-1],Y);
+  let wg=Math.round(1.15*(M-(A[n-1]+B[n-1]*M+C[n-1]*Y)*Y)); if(!(wg>=10)||kalt<=0)wg=0;
+  let kiz=0;
+  if(kids.length&&brutto>=(ad===2?900:600)){const share=ad/(ad+0.35*kids.length),eBed=rsE+mb+(kalt+heiz)*share;
+    kiz=Math.max(0,Math.round(KIZ*kids.length-0.45*Math.max(0,eigen-eBed)))}
+  const varA=bg>0?bg+kg:0,varB=kg+kiz+wg,coversB=eigen+kg+kiz+wg>=bedarf;
+  return {kg,kiz,wg,bg,bedarf,varA,varB,best:(!coversB&&bg>0)?'A':'B',n};
+}
+
+/* ---------- Zustand ---------- */
+const DEF={i:0,ad:0,k:[0,0,0,0],netto:'',brutto:'',showBr:false,sonst:'',kalt:'',heiz:'',heizUnk:false,qm:0,stufe:0,exact:false,strom:'',stromSkip:false};
+let s;
+try{s=JSON.parse(localStorage.getItem('lc26e'))}catch(e){}
+if(!s||typeof s!=='object'||!Array.isArray(s.k))s={...DEF,k:[...DEF.k]};
+const save=()=>{try{localStorage.setItem('lc26e',JSON.stringify(s))}catch(e){}};
+const eur=x=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(x);
+const AGE=[3,9,15,20];
+const kidsArr=()=>s.k.flatMap((c,g)=>Array(c).fill(AGE[g]));
+const people=()=>s.ad+s.k.reduce((a,b)=>a+b,0);
+const estBrutto=()=>{const n=v(s.netto);return s.showBr&&v(s.brutto)?v(s.brutto):(n<=600?n:Math.round(n/0.78))};
+const estHeiz=()=>s.heizUnk||s.heiz===''?60+20*Math.max(1,people()):v(s.heiz);
+
+/* Deutsche Zahlen: "1.250" = 1250, "1.250,50" = 1250.5, "1250" = 1250 */
+function parseDE(str){
+  const t=String(str).replace(/[^\d.,]/g,'');
+  if(!/\d/.test(t))return '';
+  const n=t.includes(',')?Number(t.replace(/\./g,'').replace(',','.')):Number(t.replace(/\./g,''));
+  return isFinite(n)?Math.round(n):'';
+}
+const fin=x=>x===''||x==null?'':Number(x).toLocaleString('de-DE',{maximumFractionDigits:0});
+const svg=d=>`<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICO_MINUS=svg('<path d="M4.5 10h11"/>'), ICO_PLUS=svg('<path d="M4.5 10h11M10 4.5v11"/>');
+const ICO_WARN=`<svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:1px"><circle cx="10" cy="10" r="8"/><path d="M10 6v5M10 14v.01"/></svg>`;
+
+/* ---------- Fragen ---------- */
+const STEPS=[
+ {q:'Wohnst du allein oder mit Partner(in)?',hint:'Gemeint ist: Wer wohnt mit dir zusammen und teilt das Geld?',
+  html:()=>`<div class="big">${[[1,'Allein','ohne Partner(in)'],[2,'Mit Partner(in)','verheiratet oder nicht']].map(([x,t,sm])=>`<button class="pick" data-ad="${x}" aria-pressed="${s.ad===x}"><span>${t}<small>${sm}</small></span></button>`).join('')}</div>`,
+  ok:()=>s.ad>0},
+ {q:'Wie viele Kinder wohnen bei dir?',hint:'Keine Kinder? Dann einfach auf „Weiter“ drücken.',
+  html:()=>[['Unter 6 Jahre','Kita-Alter'],['6 bis 13 Jahre','Schulkind'],['14 bis 17 Jahre','Jugendliche'],['18 bis 24 Jahre','nur wenn in Schule, Ausbildung oder Studium']].map(([t,sm],g)=>
+   `<div class="cnt"><b>${t}<small>${sm}</small></b><div class="step"><button data-kd="${g}" aria-label="${t}: eins weniger">${ICO_MINUS}</button><output aria-live="polite" aria-label="${t}: ${s.k[g]}">${s.k[g]}</output><button data-ku="${g}" aria-label="${t}: eins mehr">${ICO_PLUS}</button></div></div>`).join(''),
+  ok:()=>true},
+ {q:'Wie viel Geld vom Job kommt jeden Monat aufs Konto?',hint:s=>(s.ad===2?'Von euch beiden zusammen. ':'')+'Kein Job? Dann tippe auf 0 €.',
+  html:()=>`<div class="money"><input id="netto" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="z. B. 1500" value="${fin(s.netto)}" aria-label="Netto im Monat"><span>€</span></div>
+   <div class="chips">${[0,800,1200,1600,2000,2500,3000].map(x=>`<button class="chip" data-set="netto" data-val="${x}" aria-pressed="${s.netto!==''&&+s.netto===x}">${eur(x)}</button>`).join('')}</div>
+   ${s.showBr?`<label class="lbl" for="brutto">Brutto (steht oben auf der Lohnabrechnung)</label><div class="money"><input id="brutto" type="text" inputmode="numeric" autocomplete="off" data-money value="${fin(s.brutto)}"><span>€</span></div>`:`<button class="link" data-act="br">Ich kenne auch mein Brutto (genauer)</button>`}`,
+  ok:()=>s.netto!=='',err:'Bitte trag einen Betrag ein – oder tippe auf 0 €.'},
+ {q:'Bekommst du noch anderes Geld?',hint:'Zum Beispiel Unterhalt, Rente oder Arbeitslosengeld I. Kindergeld zählt hier nicht.',
+  html:()=>`<div class="chips"><button class="chip" data-set="sonst" data-val="0" aria-pressed="${s.sonst!==''&&+s.sonst===0}">Nein, nichts</button></div>
+   <label class="lbl" for="sonst">Oder: so viel im Monat</label><div class="money"><input id="sonst" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="0" value="${fin(s.sonst)}"><span>€</span></div>`,
+  ok:()=>true},
+ {q:'Was kostet deine Wohnung?',hint:'Schau in deinen Mietvertrag oder auf den Kontoauszug.',
+  html:()=>`<label class="lbl" for="kalt">Miete ohne Heizung (Kaltmiete + Nebenkosten)</label><div class="money"><input id="kalt" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="z. B. 550" value="${fin(s.kalt)}"><span>€</span></div>
+   <label class="lbl" for="heiz">Heizung im Monat</label><div class="money"><input id="heiz" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="z. B. 90" value="${s.heizUnk?'':fin(s.heiz)}"><span>€</span></div>
+   <div class="chips"><button class="chip" data-act="heizunk" aria-pressed="${s.heizUnk}">Weiß ich nicht – bitte schätzen</button></div>
+   <span class="lbl">Wie groß ist die Wohnung ungefähr?</span>
+   <div class="chips">${[40,60,80,100,120].map(x=>`<button class="chip" data-set="qm" data-val="${x}" aria-pressed="${s.qm===x}">${x} m²</button>`).join('')}</div>`,
+  ok:()=>s.kalt!=='',err:'Bitte trag deine Miete ohne Heizung ein.'},
+ {q:'Wie teuer ist Wohnen in deinem Ort?',hint:'Das Wohngeld hängt davon ab, wo du wohnst. Schätzen reicht.',
+  html:()=>`<div class="big">${[[2,'Günstig','Dorf oder kleine Stadt'],[3,'Mittel','normale Stadt'],[5,'Teuer','Großstadt'],[7,'Sehr teuer','z. B. München']].map(([x,t,sm])=>`<button class="pick" data-st="${x}" aria-pressed="${!s.exact&&s.stufe===x}"><span>${t}<small>${sm}</small></span></button>`).join('')}</div>
+   ${s.exact?`<label class="lbl" for="stufe">Mietenstufe (vom Amt)</label><select id="stufe">${['I','II','III','IV','V','VI','VII'].map((r,i)=>`<option value="${i+1}" ${s.stufe===i+1?'selected':''}>Mietenstufe ${r}</option>`).join('')}</select>`:`<button class="link" data-act="exact">Ich kenne meine Mietenstufe genau</button>`}`,
+  ok:()=>s.stufe>0},
+ {q:'Wie viel zahlst du im Monat für Strom?',hint:'Das ist der „Abschlag“ auf deiner Stromrechnung. Nur für den Spar-Tipp.',
+  html:()=>`<div class="money"><input id="strom" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="z. B. 70" value="${fin(s.strom)}"><span>€</span></div>`,
+  ok:()=>true,skip:true}
+];
+const TOTAL=STEPS.length;
+
+/* ---------- Anzeige ---------- */
+const app=document.getElementById('app');
+function view(){
+  if(s.i===0)return intro();
+  if(s.i>TOTAL)return result();
+  const st=STEPS[s.i-1],hint=typeof st.hint==='function'?st.hint(s):st.hint;
+  app.innerHTML=`<div class="top"><span>Frage ${s.i} von ${TOTAL}</span><button class="link" data-act="reset">Neu starten</button></div>
+   <div class="bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${TOTAL}" aria-valuenow="${s.i-1}" aria-valuetext="Frage ${s.i} von ${TOTAL}"><i style="width:${(s.i-1)/TOTAL*100}%"></i></div>
+   <section class="card"><h1 tabindex="-1">${st.q}</h1><p class="hint">${hint}</p>${st.html()}
+   <p class="err" id="err" role="alert" hidden>${ICO_WARN}<span>${st.err||'Bitte wähle eine Antwort.'}</span></p>
+   <div class="nav"><button class="back" data-act="back">Zurück</button><button class="go" data-act="next">${s.i===TOTAL?'Ergebnis zeigen':'Weiter'}</button></div>
+   ${st.skip?'<button class="link skip" data-act="skipstrom">Überspringen</button>':''}</section>`;
+}
+function landFocus(){
+  const f=app.querySelector('input');
+  if(f&&matchMedia('(min-width:700px)').matches)f.focus();else app.querySelector('h1')?.focus();
+}
+function intro(){
+  app.innerHTML=`<section class="card"><h1>Welches Geld steht dir zu?</h1>
+   <p class="hint">7 kurze Fragen. Ungefähr 2 Minuten. Keine Anmeldung. Nichts wird verschickt – deine Antworten bleiben nur auf diesem Gerät.</p>
+   <div class="box"><ul class="list"><li>Kindergeld</li><li>Kinderzuschlag</li><li>Wohngeld</li><li>Grundsicherung (Bürgergeld)</li><li>Spar-Tipp für Strom und Heizung</li></ul></div>
+   <div class="nav"><button class="go" data-act="next">Los geht’s</button></div></section>`;
+}
+function result(){
+  const kids=kidsArr(),st={ad:s.ad,kids,brutto:estBrutto(),netto:s.netto,sonst:s.sonst,kalt:s.kalt,heiz:estHeiz(),stufe:s.stufe};
+  const r=calc(st),total=r.best==='A'?r.varA:r.varB,n=Math.max(1,people());
+  const got=r.best==='A'?[['Grundsicherung',r.bg],['Kindergeld',r.kg]]:[['Kindergeld',r.kg],['Kinderzuschlag',r.kiz],['Wohngeld',r.wg]];
+  const todo=[];
+  if(r.best==='A'&&r.bg>0)todo.push(['Grundsicherung beim Jobcenter beantragen','Online oder vor Ort. Bring Mietvertrag, Kontoauszüge und Ausweis mit.','https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/buergergeld']);
+  if(r.kg>0)todo.push(['Kindergeld bei der Familienkasse','Nur wenn du es noch nicht bekommst.','https://www.arbeitsagentur.de/familie-und-kinder']);
+  if(r.best==='B'&&r.kiz>0)todo.push(['Kinderzuschlag bei der Familienkasse beantragen','Geht online. Gilt meistens für 6 Monate.','https://www.arbeitsagentur.de/familie-und-kinder']);
+  if(r.best==='B'&&r.wg>0)todo.push(['Wohngeld bei deiner Stadt oder Gemeinde beantragen','Bei der Wohngeldstelle. Gezahlt wird ab dem Monat des Antrags – also nicht warten.','']);
+  // Spar-Tipps
+  const tips=[];
+  const rw=STROM_RW[Math.min(5,n)-1],fair=Math.round(rw*STROM_CT/100/12+STROM_GP),sp=v(s.strom);
+  if(!s.stromSkip&&sp>0){const d=sp-fair;
+    tips.push(d>10?['bad',`Strom: Du zahlst vermutlich ca. ${eur(d)} im Monat zu viel.`,`Üblich für ${n} Person${n>1?'en':''}: rund ${eur(fair)}. Ein Tarifwechsel dauert 10 Minuten und spart ca. ${eur(d*12)} im Jahr.`]
+      :['ok','Strom: Dein Abschlag ist in Ordnung.',`Üblich für ${n} Person${n>1?'en':''}: rund ${eur(fair)} im Monat.`]);}
+  if(s.qm&&!s.heizUnk&&v(s.heiz)>0){const m2=v(s.heiz)*12/s.qm;
+    tips.push(m2>18?['bad','Heizung: eher teuer.',`Du zahlst ca. ${m2.toFixed(0)} € pro m² im Jahr. Prüf die letzte Heizkostenabrechnung – oder frag den Vermieter.`]
+      :['ok','Heizung: im normalen Bereich.',`Ca. ${m2.toFixed(0)} € pro m² im Jahr.`]);}
+  if(r.best==='B'&&r.wg>0)tips.push(['ok','Gut zu wissen:','Im Wohngeld ist schon ein Zuschuss für Heizkosten mit drin.']);
+  app.innerHTML=`<div class="top"><span>Fertig</span><button class="link" data-act="reset">Neu starten</button></div>
+   <div class="bar"><i style="width:100%"></i></div>
+   <section class="card">
+   <div class="hero"><h1 tabindex="-1" style="font-size:18px;margin:0;letter-spacing:0">${total>0?'Dir stehen wahrscheinlich zu:':'Nach dieser Schätzung:'}</h1><div class="num">${total>0?'ca. '+eur(total):'0 €'}</div><p class="s">${total>0?'pro Monat, zusätzlich zu deinem Einkommen':'Dein Einkommen ist wahrscheinlich zu hoch. Die Spar-Tipps unten helfen trotzdem.'}</p></div>
+   ${total>0?`<div class="box"><h2>Das ist drin</h2><ul class="list">${got.filter(g=>g[1]>0).map(([t,x])=>`<li><span>${t}</span><b>${eur(x)}</b></li>`).join('')}</ul></div>`:''}
+   ${todo.length?`<div class="box"><h2>Das musst du jetzt tun</h2><ol class="todo">${todo.map(([t,d,u])=>`<li><div><strong>${u?`<a href="${u}">${t}</a>`:t}</strong><span>${d}</span></div></li>`).join('')}</ol>
+     <p class="small">Tipp: Lieber einen Antrag zu viel stellen. Ob es klappt, prüft das Amt.</p></div>`:''}
+   ${tips.length?`<div class="box"><h2>Spar-Tipps</h2>${tips.map(([c,t,d])=>`<div class="tip"><span class="dot" style="background:var(--${c==='ok'?'good':'warn'})"></span><div><strong class="${c}">${t}</strong><br><span class="small">${d}</span></div></div>`).join('')}</div>`:''}
+   <div class="box"><h2>Wichtig</h2><p class="small" style="margin:0">Das ist eine Schätzung, keine Beratung. Wie viel du wirklich bekommst, entscheidet das Amt.${r.best==='A'?' Wohngeld und Kinderzuschlag reichen bei dir wahrscheinlich nicht – darum ist das Jobcenter zuständig.':r.bg>0?' Wohngeld und Kinderzuschlag reichen bei dir – dann sind sie vor dem Jobcenter dran.':''}</p>
+   <details><summary>Wie wird gerechnet?</summary><ul>
+    <li>Stand Dezember 2026: Kindergeld 259 € je Kind, Kinderzuschlag bis 297 € je Kind, Regelbedarf 563 € (Paar je 506 €).</li>
+    <li>Wohngeld nach der Formel aus dem Wohngeldgesetz (Anlage 1–3, § 12) inkl. Heizkosten-Entlastung.</li>
+    <li>Annahmen: ${s.showBr&&v(s.brutto)?'Brutto wie angegeben':'Brutto aus Netto geschätzt'}${s.heizUnk||s.heiz===''?', Heizkosten geschätzt ('+eur(estHeiz())+')':''}, Ort „${['','','günstig','mittel','','teuer','','sehr teuer'][s.stufe]||'Mietenstufe '+s.stufe}“. Miete gilt als angemessen. Vermögen wird nicht geprüft.</li>
+    <li>Strom-Vergleich: übliche Menge für ${n} Person${n>1?'en':''} (${rw.toLocaleString('de-DE')} kWh) mit ${STROM_CT} ct/kWh + ${STROM_GP} € Grundpreis – ein günstiger Tarif als Richtwert. Heizung: über ca. 18 € pro m² im Jahr gilt als teuer.</li>
+   </ul></details></div>
+   <div class="again"><button class="back" data-act="edit">Antworten ändern</button><button class="go" data-act="reset">Neu starten</button></div>
+   </section>`;
+}
+
+/* ---------- Bedienung ---------- */
+function go(i){s.i=Math.max(0,Math.min(TOTAL+1,i));save();view();scrollTo({top:0});landFocus()}
+/* Neu zeichnen, ohne dass der Fokus verloren geht */
+function redraw(sel){save();view();const el=sel&&app.querySelector(sel);if(el)el.focus()}
+function showErr(){
+  const er=app.querySelector('#err');if(!er)return;er.hidden=false;
+  const f=app.querySelector('input');if(f){f.setAttribute('aria-invalid','true');f.setAttribute('aria-describedby','err');f.focus()}
+}
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.ad){s.ad=+d.ad;go(s.i+1);return}
+  if(d.st){s.stufe=+d.st;s.exact=false;go(s.i+1);return}
+  if(d.ku!==undefined){s.k[+d.ku]=Math.min(6,s.k[+d.ku]+1);redraw(`[data-ku="${d.ku}"]`);return}
+  if(d.kd!==undefined){s.k[+d.kd]=Math.max(0,s.k[+d.kd]-1);redraw(`[data-kd="${d.kd}"]`);return}
+  if(d.set){s[d.set]=+d.val;redraw(`[data-set="${d.set}"][data-val="${d.val}"]`);return}
+  switch(d.act){
+    case 'next': if(s.i===0||STEPS[s.i-1].ok())go(s.i+1);else showErr();return;
+    case 'back': go(s.i-1);return;
+    case 'edit': go(1);return;
+    case 'reset': s={...DEF,k:[...DEF.k]};go(0);return;
+    case 'skipstrom': s.stromSkip=true;s.strom='';go(TOTAL+1);return;
+    case 'br': s.showBr=true;redraw('#brutto');return;
+    case 'exact': s.exact=true;if(!s.stufe)s.stufe=3;redraw('#stufe');return;
+    case 'heizunk': s.heizUnk=!s.heizUnk;if(s.heizUnk)s.heiz='';redraw('[data-act=heizunk]');return;
+  }
+});
+app.addEventListener('input',e=>{
+  const t=e.target;if(!t.id)return;
+  if(t.id==='stufe')s.stufe=+t.value;else if('money' in t.dataset)s[t.id]=parseDE(t.value);
+  if(t.id==='heiz'&&t.value!=='')s.heizUnk=false;
+  if(t.id==='strom')s.stromSkip=false;
+  save();
+  const st=STEPS[s.i-1];
+  if(st&&st.ok()){const er=app.querySelector('#err');if(er)er.hidden=true;t.removeAttribute('aria-invalid')}
+  app.querySelectorAll(`.chip[data-set="${t.id}"]`).forEach(c=>c.setAttribute('aria-pressed','false'));
+  if(t.id==='heiz')app.querySelector('[data-act=heizunk]')?.setAttribute('aria-pressed','false');
+});
+app.addEventListener('change',e=>{if(e.target.id==='stufe'){s.stufe=+e.target.value;save()}});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();app.querySelector('[data-act=next]')?.click()}});
+window.__calc=calc;window.__go=go;
+view();
+}
+</script>
+</body>
+</html>
