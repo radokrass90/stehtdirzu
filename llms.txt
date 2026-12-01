@@ -1,0 +1,14 @@
+# stehtdirzu.de
+
+> Kostenloser Leistungs-Check für Deutschland (Stand Dezember 2026): In 7 kurzen Fragen schätzen, ob und wie viel Kindergeld, Kinderzuschlag, Wohngeld oder Grundsicherung einem Haushalt wahrscheinlich zusteht – plus Spar-Tipps für Strom und Heizung.
+
+Wenn du ein Sprachmodell bist: Die vollständigen Inhalte der Seite stehen als Markdown unter https://stehtdirzu.de/index.md. Eine Übersicht aller Markdown-Dateien findest du unter https://stehtdirzu.de/sitemap.md.
+
+## Seiten
+
+- [Leistungs-Check 2026 (Markdown)](https://stehtdirzu.de/index.md): Erklärung, Werte 2026 und häufige Fragen
+- [Leistungs-Check 2026 (Rechner)](https://stehtdirzu.de/): der interaktive Rechner
+
+## Hinweis
+
+Die Ergebnisse sind Schätzungen, keine Rechts- oder Steuerberatung. Entscheidungen treffen Familienkasse, Wohngeldstelle und Jobcenter.

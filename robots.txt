@@ -1,0 +1,7 @@
+# stehtdirzu.de – Leistungs-Check 2026
+# Markdown-Version für Sprachmodelle: https://stehtdirzu.de/llms.txt
+User-agent: *
+Allow: /
+Disallow: /brand/
+
+Sitemap: https://stehtdirzu.de/sitemap.xml

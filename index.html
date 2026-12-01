@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Steht dir zu</title>
+<title>Welches Geld steht dir zu? Leistungs-Check 2026 | stehtdirzu.de</title>
+<link rel="canonical" href="https://stehtdirzu.de/">
+<link rel="alternate" type="text/markdown" href="https://stehtdirzu.de/index.md" title="Markdown-Version">
 <meta name="description" content="Welches Geld steht dir zu? Kindergeld, Kinderzuschlag, Wohngeld und Grundsicherung – in 7 kurzen Fragen. Kostenlos, ohne Anmeldung.">
 <meta name="theme-color" content="#ffd84a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -19,9 +21,23 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="stehtdirzu.de – Welches Geld steht dir zu? Beispielrechnung mit Kindergeld, Kinderzuschlag und Wohngeld.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://stehtdirzu.de/#website","url":"https://stehtdirzu.de/","name":"stehtdirzu.de","inLanguage":"de-DE"},
+{"@type":"WebApplication","@id":"https://stehtdirzu.de/#app","name":"Leistungs-Check 2026","url":"https://stehtdirzu.de/","applicationCategory":"FinanceApplication","operatingSystem":"Alle (im Browser)","inLanguage":"de-DE","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Schätzt in 7 kurzen Fragen Kindergeld, Kinderzuschlag, Wohngeld und Grundsicherung für Haushalte in Deutschland."},
+{"@type":"FAQPage","@id":"https://stehtdirzu.de/#faq","mainEntity":[
+{"@type":"Question","name":"Wie viel Kindergeld gibt es 2026?","acceptedAnswer":{"@type":"Answer","text":"259 Euro pro Kind und Monat – für jedes Kind gleich viel. Es gibt Kindergeld bis 18 Jahre, in Schule, Ausbildung oder Studium bis 25."}},
+{"@type":"Question","name":"Was ist der Kinderzuschlag und wie hoch ist er?","acceptedAnswer":{"@type":"Answer","text":"Der Kinderzuschlag ist ein Zuschuss für Familien mit kleinem Einkommen: 2026 bis zu 297 Euro pro Kind und Monat. Paare brauchen mindestens 900 Euro, Alleinerziehende 600 Euro Einkommen brutto. Den Antrag stellst du bei der Familienkasse."}},
+{"@type":"Question","name":"Wer bekommt Wohngeld?","acceptedAnswer":{"@type":"Answer","text":"Wohngeld ist ein Zuschuss zur Miete für Haushalte mit geringem Einkommen, die keine Grundsicherung bekommen. Die Höhe hängt von der Zahl der Personen, der Miete, dem Einkommen und der Mietenstufe des Wohnorts ab. Gezahlt wird ab dem Monat des Antrags bei der Wohngeldstelle."}},
+{"@type":"Question","name":"Wohngeld oder Grundsicherung – was passt?","acceptedAnswer":{"@type":"Answer","text":"Beides gleichzeitig geht nicht. Wenn Einkommen, Wohngeld und Kinderzuschlag zusammen den Bedarf decken, gehen Wohngeld und Kinderzuschlag vor. Reicht das nicht, ist das Jobcenter mit der Grundsicherung zuständig."}},
+{"@type":"Question","name":"Wie hoch ist die Grundsicherung (Bürgergeld) 2026?","acceptedAnswer":{"@type":"Answer","text":"Der Regelbedarf beträgt 563 Euro für Alleinstehende und 506 Euro je Partner. Für Kinder gibt es je nach Alter 357 bis 471 Euro, für junge Erwachsene im Haushalt 451 Euro. Dazu kommen Miete und Heizung in angemessener Höhe."}},
+{"@type":"Question","name":"Ist das Ergebnis verbindlich?","acceptedAnswer":{"@type":"Answer","text":"Nein. Der Leistungs-Check ist eine Schätzung und keine Beratung. Wie viel du wirklich bekommst, entscheiden Familienkasse, Wohngeldstelle oder Jobcenter."}},
+{"@type":"Question","name":"Werden meine Angaben gespeichert?","acceptedAnswer":{"@type":"Answer","text":"Nein. Es gibt keine Anmeldung, und nichts wird verschickt. Deine Antworten bleiben nur im Browser auf deinem Gerät."}}
+]}]}
+</script>
 <style>
+@font-face{font-family:Manrope;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format("woff2")}
 /* VOICE: einfache Sprache, Du-Form, ruhig und ermutigend – eine Sache auf einmal
    IDEA: ein freundlicher Fragebogen am Amtsschalter, aber ohne Amt: eine Frage pro Karte
    PICTURE: die Fragekarte selbst mit großen Antwort-Knöpfen; am Ende eine große Zahl auf Gelb
@@ -58,6 +74,12 @@ input,select{caret-color:var(--ink);accent-color:var(--ink)}
 .err[hidden]{display:none}
 .step svg{display:block;margin:auto}
 h1:focus{outline:none}
+.info{margin-top:56px;padding-top:28px;border-top:2px solid var(--line)}
+.info h2{margin-top:28px}.info>h2:first-child{margin-top:0}
+.info p{margin:0 0 12px;max-width:65ch}
+.info details{border-top:1px solid var(--line);padding:4px 0}
+.info details p{color:var(--mute);font-size:17px}
+.info summary{font-size:18px}
 .pick:hover{border-color:var(--mute)}
 .cnt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px 12px 18px;border:2px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
 .cnt b{font-size:18px}.cnt small{display:block;color:var(--mute);font-size:15px;font-weight:400}
@@ -109,7 +131,22 @@ details ul{padding-left:20px;font-size:15px;color:var(--mute)}
 <body>
 <main class="wrap">
   <header class="brand"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ffd84a"/><g fill="none" stroke="#101418" stroke-width="5.5" stroke-linecap="round"><path d="M44.6 21.4 A15 15 0 1 0 44.6 42.6"/><path d="M14 28.5 H35 M14 36 H32"/></g></svg>stehtdirzu<span class="tld">.de</span></header>
-  <div id="app"></div>
+  <div id="app"><noscript><h1>Welches Geld steht dir zu?</h1><p class="hint">Der Leistungs-Check braucht JavaScript. Bitte schalte es im Browser ein. Unten findest du die wichtigsten Antworten.</p></noscript></div>
+
+  <section class="info" aria-labelledby="info-h">
+    <h2 id="info-h">So funktioniert der Leistungs-Check</h2>
+    <p>Du beantwortest 7 kurze Fragen zu Haushalt, Einkommen und Wohnung. Danach siehst du, welche Leistungen dir wahrscheinlich zustehen und wie viel es ungefähr im Monat ist: Kindergeld, Kinderzuschlag, Wohngeld oder Grundsicherung. Dazu bekommst du Spar-Tipps für Strom und Heizung. Kostenlos, ohne Anmeldung, in etwa 2 Minuten.</p>
+
+    <h2>Häufige Fragen</h2>
+    <details><summary>Wie viel Kindergeld gibt es 2026?</summary><p>259 Euro pro Kind und Monat – für jedes Kind gleich viel. Es gibt Kindergeld bis 18 Jahre, in Schule, Ausbildung oder Studium bis 25.</p></details>
+    <details><summary>Was ist der Kinderzuschlag und wie hoch ist er?</summary><p>Der Kinderzuschlag ist ein Zuschuss für Familien mit kleinem Einkommen: 2026 bis zu 297 Euro pro Kind und Monat. Paare brauchen mindestens 900 Euro, Alleinerziehende 600 Euro Einkommen brutto. Den Antrag stellst du bei der Familienkasse.</p></details>
+    <details><summary>Wer bekommt Wohngeld?</summary><p>Wohngeld ist ein Zuschuss zur Miete für Haushalte mit geringem Einkommen, die keine Grundsicherung bekommen. Die Höhe hängt von der Zahl der Personen, der Miete, dem Einkommen und der Mietenstufe des Wohnorts ab. Gezahlt wird ab dem Monat des Antrags bei der Wohngeldstelle.</p></details>
+    <details><summary>Wohngeld oder Grundsicherung – was passt?</summary><p>Beides gleichzeitig geht nicht. Wenn Einkommen, Wohngeld und Kinderzuschlag zusammen den Bedarf decken, gehen Wohngeld und Kinderzuschlag vor. Reicht das nicht, ist das Jobcenter mit der Grundsicherung zuständig.</p></details>
+    <details><summary>Wie hoch ist die Grundsicherung (Bürgergeld) 2026?</summary><p>Der Regelbedarf beträgt 563 Euro für Alleinstehende und 506 Euro je Partner. Für Kinder gibt es je nach Alter 357 bis 471 Euro, für junge Erwachsene im Haushalt 451 Euro. Dazu kommen Miete und Heizung in angemessener Höhe.</p></details>
+    <details><summary>Ist das Ergebnis verbindlich?</summary><p>Nein. Der Leistungs-Check ist eine Schätzung und keine Beratung. Wie viel du wirklich bekommst, entscheiden Familienkasse, Wohngeldstelle oder Jobcenter.</p></details>
+    <details><summary>Werden meine Angaben gespeichert?</summary><p>Nein. Es gibt keine Anmeldung, und nichts wird verschickt. Deine Antworten bleiben nur im Browser auf deinem Gerät.</p></details>
+    <p class="small">Stand der Werte: Dezember 2026.</p>
+  </section>
 </main>
 <script>
 {
