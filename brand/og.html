@@ -1,0 +1,37 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{background:#ffd84a;color:#101418;font-family:Manrope,sans-serif;position:relative}
+.left{position:absolute;left:72px;top:64px;width:600px;bottom:64px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:14px;font-weight:800;font-size:34px;letter-spacing:-.02em}
+.brand .m{width:54px;height:54px}.brand .t{color:#5c5326;font-weight:600;margin-left:-14px}
+h1{font-size:78px;line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:54px 0 22px}
+p{font-size:28px;line-height:1.35;margin:0;font-weight:600;color:#3d3818}
+.foot{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
+.pill{font-size:21px;font-weight:700;padding:10px 18px;border-radius:999px;background:#101418;color:#ffd84a}
+.pill.o{background:transparent;color:#101418;border:2.5px solid #101418}
+.card{position:absolute;right:64px;top:84px;width:420px;background:#fff;border-radius:28px;padding:30px 32px 26px;box-shadow:0 24px 50px -16px rgba(60,48,0,.45),0 4px 10px rgba(60,48,0,.12);transform:rotate(2.5deg)}
+.card h2{margin:0;font-size:20px;font-weight:700;color:#56626d}
+.num{font-size:68px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:10px 0 4px;white-space:nowrap}
+.per{font-size:18px;color:#56626d;font-weight:600;margin-bottom:18px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1.5px solid #e6e9ec;font-size:21px;font-weight:600}
+.row b{font-weight:800;font-variant-numeric:tabular-nums}
+.ck{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffd84a;margin-right:12px;vertical-align:-6px}
+.note{font-size:14px;color:#7b8691;margin-top:10px}
+</style></head><body>
+<div class="left">
+  <div class="brand"><div class="m"><svg viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" rx="16" fill="#101418"/><g fill="none" stroke="#ffd84a" stroke-width="5.5" stroke-linecap="round"><path d="M44.6 21.4 A15 15 0 1 0 44.6 42.6"/><path d="M14 28.5 H35 M14 36 H32"/></g></svg></div><span>stehtdirzu</span><span class="t">.de</span></div>
+  <h1>Welches Geld steht dir&nbsp;zu?</h1>
+  <p>Kindergeld, Kinderzuschlag, Wohngeld und Grundsicherung – in 7&nbsp;kurzen Fragen.</p>
+  <div class="foot"><span class="pill">Kostenlos</span><span class="pill o">Ohne Anmeldung</span><span class="pill o">2 Minuten</span></div>
+</div>
+<div class="card">
+  <h2>Dir stehen wahrscheinlich zu:</h2>
+  <div class="num">ca. 1.632 €</div><div class="per">pro Monat</div>
+  <div class="row"><span><span class="ck"><svg width="14" height="14" viewBox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="#101418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Kindergeld</span><b>518 €</b></div>
+<div class="row"><span><span class="ck"><svg width="14" height="14" viewBox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="#101418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Kinderzuschlag</span><b>585 €</b></div>
+<div class="row"><span><span class="ck"><svg width="14" height="14" viewBox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="#101418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Wohngeld</span><b>529 €</b></div>
+  <div class="note">Beispielrechnung: alleinerziehend, 2 Kinder</div>
+</div>
+</body></html>

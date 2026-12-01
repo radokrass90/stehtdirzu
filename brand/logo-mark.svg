@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="stehtdirzu.de">
+  <rect width="64" height="64" rx="16" fill="#ffd84a"/>
+  <g fill="none" stroke="#101418" stroke-width="5.5" stroke-linecap="round">
+    <path d="M44.6 21.4 A15 15 0 1 0 44.6 42.6"/>
+    <path d="M14 28.5 H35 M14 36 H32"/>
+  </g>
+</svg>

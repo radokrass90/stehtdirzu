@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steht dir zu</title>
+<meta name="description" content="Welches Geld steht dir zu? Kindergeld, Kinderzuschlag, Wohngeld und Grundsicherung – in 7 kurzen Fragen. Kostenlos, ohne Anmeldung.">
+<meta name="theme-color" content="#ffd84a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="stehtdirzu.de">
+<meta property="og:title" content="Welches Geld steht dir zu?">
+<meta property="og:description" content="Kindergeld, Kinderzuschlag, Wohngeld und Grundsicherung – in 7 kurzen Fragen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://radokrass90.github.io/stehtdirzu/">
+<meta property="og:image" content="https://radokrass90.github.io/stehtdirzu/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="stehtdirzu.de – Welches Geld steht dir zu? Beispielrechnung mit Kindergeld, Kinderzuschlag und Wohngeld.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -22,7 +37,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Manrope,syste
 .wrap{max-width:640px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 48px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.01em;margin-bottom:22px}
 .brand .tld{color:var(--mute);font-weight:600;margin-left:-10px}
-.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--y);color:#101418;font-size:18px}
+.mark{display:block;width:36px;height:36px;flex:none}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--mute);font-weight:600}
 .bar{height:10px;border-radius:5px;background:var(--line);margin:10px 0 28px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--y);border-radius:5px;transition:width .3s ease}
@@ -93,7 +108,7 @@ details ul{padding-left:20px;font-size:15px;color:var(--mute)}
 </head>
 <body>
 <main class="wrap">
-  <header class="brand"><span class="mark" aria-hidden="true">€</span>stehtdirzu<span class="tld">.de</span></header>
+  <header class="brand"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ffd84a"/><g fill="none" stroke="#101418" stroke-width="5.5" stroke-linecap="round"><path d="M44.6 21.4 A15 15 0 1 0 44.6 42.6"/><path d="M14 28.5 H35 M14 36 H32"/></g></svg>stehtdirzu<span class="tld">.de</span></header>
   <div id="app"></div>
 </main>
 <script>
