@@ -136,21 +136,42 @@ function mehrAE(kids){const m=kids.filter(a=>a<18);if(!m.length)return 0;
   const p36=((m.length===1&&u7===1)||((m.length===2||m.length===3)&&u16===m.length))?0.36:0;
   return 563*Math.min(0.6,Math.max(p36,0.12*m.length))}
 
+// Wohngeld-Formel (Anlage 3 WoGG): Mindestwerte für M und Y, Rundung auf volle Euro, unter 10 € kein Wohngeld (§ 21)
+function wohngeld(n,M,Y,kalt){
+  if(!(kalt>0))return 0;
+  M=Math.max(MMIN[n-1],M);Y=Math.max(YMIN[n-1],Y);
+  const w=Math.round(1.15*(M-(A[n-1]+B[n-1]*M+C[n-1]*Y)*Y));
+  return w>=10?w:0;
+}
+// Wohnkostenanteil der Eltern beim Kinderzuschlag (Existenzminimumbericht; ab 3 Kindern angenähert)
+function wohnAnteil(ad,k){
+  const t=ad===1?[0.77,0.63,0.53,0.46,0.40]:[0.83,0.71,0.62,0.55,0.50];
+  return t[Math.min(k,5)-1];
+}
 function calc(s){
   const ad=s.ad,kids=s.kids.map(v),n=Math.min(12,ad+kids.length);
   const brutto=v(s.brutto),netto=v(s.netto),sonst=v(s.sonst),kalt=v(s.kalt),heiz=v(s.heiz),stufe=Math.min(7,Math.max(1,+s.stufe||1));
   const ae=ad===1&&kids.some(a=>a<18),kg=KG*kids.length;
   const rsE=ad===1?563:1012,rsK=kids.reduce((t,a)=>t+regel(a),0),mb=ae?mehrAE(kids):0;
-  const bedarf=rsE+rsK+mb+kalt+heiz,fb=freibetrag(brutto,kids.length>0),eigen=Math.max(0,netto-fb)+sonst;
+  // Grundsicherung: § 11b SGB II – Obergrenze 1.500 € nur mit minderjährigem Kind
+  const fb=freibetrag(brutto,kids.some(a=>a<18)),erw=Math.max(0,netto-fb),eigen=erw+sonst;
+  const bedarf=rsE+rsK+mb+kalt+heiz;
   const bg=Math.max(0,Math.round(bedarf-eigen-kg));
+  // Wohngeld: § 19 + Anlage 1–3 WoGG, § 12 Abs. 6/7 (Heizkosten, Klima)
   const H=by5(HB.map(r=>r[stufe-1]),HB_PLUS[stufe-1],n)+by5(KLIMA,KLIMA_PLUS,n);
-  const M=Math.max(MMIN[n-1],Math.min(kalt,H)+by5(HEIZ,HEIZ_PLUS,n));
-  const aeFrei=ad===1?110*kids.filter(a=>a<18).length:0;
-  let Y=Math.max(0,brutto-(brutto>0?102.5:0))*0.7+sonst-aeFrei; Y=Math.max(YMIN[n-1],Y);
-  let wg=Math.round(1.15*(M-(A[n-1]+B[n-1]*M+C[n-1]*Y)*Y)); if(!(wg>=10)||kalt<=0)wg=0;
+  const M=Math.min(kalt,H)+by5(HEIZ,HEIZ_PLUS,n);
+  // Einkommen: Lohn – 102,50 € Werbungskosten – 30 % (§ 16); anderes Geld (meist Rente) – 8,50 € – 10 % (KV/PV);
+  // § 17 Nr. 3: 1.320 €/Jahr (110 €/Monat) einmal je Haushalt für Alleinerziehende
+  const aeFrei=ae?110:0;
+  const Y=Math.max(0,brutto-(brutto>0?102.5:0))*0.7+Math.max(0,sonst-8.5)*0.9-aeFrei;
+  const wg=wohngeld(n,M,Y,kalt);
+  // Kinderzuschlag: § 6a BKGG – Mindesteinkommen brutto inkl. anderem Geld; Erwerbseinkommen über Bedarf mindert zu 45 %,
+  // anderes Einkommen in voller Höhe (hier: anderes Einkommen deckt den Elternbedarf zuerst)
   let kiz=0;
-  if(kids.length&&brutto>=(ad===2?900:600)){const share=ad/(ad+0.35*kids.length),eBed=rsE+mb+(kalt+heiz)*share;
-    kiz=Math.max(0,Math.round(KIZ*kids.length-0.45*Math.max(0,eigen-eBed)))}
+  if(kids.length&&brutto+sonst>=(ad===2?900:600)){
+    const eBed=rsE+mb+(kalt+heiz)*wohnAnteil(ad,kids.length),rest=eBed-sonst;
+    const minus=rest<0?-rest+0.45*erw:0.45*Math.max(0,erw-rest);
+    kiz=Math.max(0,Math.round(KIZ*kids.length-minus))}
   const varA=bg>0?bg+kg:0,varB=kg+kiz+wg,coversB=eigen+kg+kiz+wg>=bedarf;
   return {kg,kiz,wg,bg,bedarf,varA,varB,best:(!coversB&&bg>0)?'A':'B',n};
 }
@@ -267,7 +288,8 @@ function result(){
    ${tips.length?`<div class="box"><h2>Spar-Tipps</h2>${tips.map(([c,t,d])=>`<div class="tip"><span class="dot" style="background:var(--${c==='ok'?'good':'warn'})"></span><div><strong class="${c}">${t}</strong><br><span class="small">${d}</span></div></div>`).join('')}</div>`:''}
    <div class="box"><h2>Wichtig</h2><p class="small" style="margin:0">Das ist eine Schätzung, keine Beratung. Wie viel du wirklich bekommst, entscheidet das Amt.${r.best==='A'?' Wohngeld und Kinderzuschlag reichen bei dir wahrscheinlich nicht – darum ist das Jobcenter zuständig.':r.bg>0?' Wohngeld und Kinderzuschlag reichen bei dir – dann sind sie vor dem Jobcenter dran.':''}</p>
    <details><summary>Wie wird gerechnet?</summary><ul>
-    <li>Stand Dezember 2026: Kindergeld 259 € je Kind, Kinderzuschlag bis 297 € je Kind, Regelbedarf 563 € (Paar je 506 €).</li>
+    <li>Stand Dezember 2026: Kindergeld 259 € je Kind, Kinderzuschlag bis 297 € je Kind, Regelbedarf 563 € (Paar je 506 €). Für 2027 sind Änderungen geplant, aber noch nicht beschlossen – wir aktualisieren, sobald sie gelten.</li>
+    <li>Anderes Geld wird wie eine Rente behandelt (minus 10 % für Kranken- und Pflegeversicherung).</li>
     <li>Wohngeld nach der Formel aus dem Wohngeldgesetz (Anlage 1–3, § 12) inkl. Heizkosten-Entlastung.</li>
     <li>Annahmen: ${s.showBr&&v(s.brutto)?'Brutto wie angegeben':'Brutto aus Netto geschätzt'}${s.heizUnk||s.heiz===''?', Heizkosten geschätzt ('+eur(estHeiz())+')':''}, Ort „${['','','günstig','mittel','','teuer','','sehr teuer'][s.stufe]||'Mietenstufe '+s.stufe}“. Miete gilt als angemessen. Vermögen wird nicht geprüft.</li>
     <li>Strom-Vergleich: übliche Menge für ${n} Person${n>1?'en':''} (${rw.toLocaleString('de-DE')} kWh) mit ${STROM_CT} ct/kWh + ${STROM_GP} € Grundpreis – ein günstiger Tarif als Richtwert. Heizung: über ca. 18 € pro m² im Jahr gilt als teuer.</li>
@@ -315,7 +337,7 @@ app.addEventListener('input',e=>{
 });
 app.addEventListener('change',e=>{if(e.target.id==='stufe'){s.stufe=+e.target.value;save()}});
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();app.querySelector('[data-act=next]')?.click()}});
-window.__calc=calc;window.__go=go;
+window.__calc=calc;window.__wg=wohngeld;window.__go=go;
 view();
 }
 </script>
