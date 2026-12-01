@@ -33,6 +33,14 @@ Der Regelbedarf beträgt 563 Euro für Alleinstehende und 506 Euro je Partner. F
 ### Ist das Ergebnis verbindlich?
 Nein. Der Leistungs-Check ist eine Schätzung und keine Beratung. Wie viel du wirklich bekommst, entscheiden Familienkasse, Wohngeldstelle oder Jobcenter.
 
+### Wo stelle ich den Antrag?
+Kindergeld und Kinderzuschlag bei der Familienkasse, Wohngeld bei der Wohngeldstelle deiner Stadt oder Gemeinde, Grundsicherung beim Jobcenter. Alle Anträge gehen online oder mit einem Papier-Formular.
+
+- Kindergeld: [Online-Antrag](https://www.arbeitsagentur.de/familie-und-kinder/eservices-fuer-familien) · [Formulare (PDF)](https://www.arbeitsagentur.de/familie-und-kinder/downloads-familie-und-kinder/formulare-kindergeld)
+- Kinderzuschlag: [Online-Antrag](https://www.arbeitsagentur.de/familie-und-kinder/eservices-fuer-familien) · [Formulare (PDF)](https://www.arbeitsagentur.de/familie-und-kinder/downloads-familie-und-kinder/formulare-kinderzuschlag) · [KiZ-Lotse](https://www.arbeitsagentur.de/familie-und-kinder/kinderzuschlag-verstehen/kiz-lotse)
+- Wohngeld: [Zuständige Wohngeldstelle finden](https://verwaltung.bund.de/leistungsverzeichnis/de/leistung/99107023037000)
+- Grundsicherung: [Online-Antrag](https://www.arbeitsagentur.de/grundsicherung/grundsicherungsgeld-beantragen) · [Antrag als PDF](https://www.arbeitsagentur.de/grundsicherung/finanziell-absichern/antrag-bescheid)
+
 ### Werden meine Angaben gespeichert?
 Nein. Es gibt keine Anmeldung, und nichts wird verschickt. Deine Antworten bleiben nur im Browser auf deinem Gerät.
 
@@ -40,4 +48,4 @@ Nein. Es gibt keine Anmeldung, und nichts wird verschickt. Deine Antworten bleib
 
 - Familienkasse (Kindergeld, Kinderzuschlag): https://www.arbeitsagentur.de/familie-und-kinder
 - Wohngeldgesetz: https://www.gesetze-im-internet.de/wogg/
-- Grundsicherung beim Jobcenter: https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/buergergeld
+- Grundsicherung beim Jobcenter: https://www.arbeitsagentur.de/grundsicherung

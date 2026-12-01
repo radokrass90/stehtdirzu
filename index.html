@@ -33,6 +33,7 @@
 {"@type":"Question","name":"Wohngeld oder Grundsicherung – was passt?","acceptedAnswer":{"@type":"Answer","text":"Beides gleichzeitig geht nicht. Wenn Einkommen, Wohngeld und Kinderzuschlag zusammen den Bedarf decken, gehen Wohngeld und Kinderzuschlag vor. Reicht das nicht, ist das Jobcenter mit der Grundsicherung zuständig."}},
 {"@type":"Question","name":"Wie hoch ist die Grundsicherung (Bürgergeld) 2026?","acceptedAnswer":{"@type":"Answer","text":"Der Regelbedarf beträgt 563 Euro für Alleinstehende und 506 Euro je Partner. Für Kinder gibt es je nach Alter 357 bis 471 Euro, für junge Erwachsene im Haushalt 451 Euro. Dazu kommen Miete und Heizung in angemessener Höhe."}},
 {"@type":"Question","name":"Ist das Ergebnis verbindlich?","acceptedAnswer":{"@type":"Answer","text":"Nein. Der Leistungs-Check ist eine Schätzung und keine Beratung. Wie viel du wirklich bekommst, entscheiden Familienkasse, Wohngeldstelle oder Jobcenter."}},
+{"@type":"Question","name":"Wo stelle ich den Antrag?","acceptedAnswer":{"@type":"Answer","text":"Kindergeld und Kinderzuschlag bei der Familienkasse, Wohngeld bei der Wohngeldstelle deiner Stadt oder Gemeinde, Grundsicherung beim Jobcenter. Alle Anträge gehen online oder mit einem Papier-Formular."}},
 {"@type":"Question","name":"Werden meine Angaben gespeichert?","acceptedAnswer":{"@type":"Answer","text":"Nein. Es gibt keine Anmeldung, und nichts wird verschickt. Deine Antworten bleiben nur im Browser auf deinem Gerät."}}
 ]}]}
 </script>
@@ -74,6 +75,7 @@ input,select{caret-color:var(--ink);accent-color:var(--ink)}
 .err[hidden]{display:none}
 .step svg{display:block;margin:auto}
 h1:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .info{margin-top:56px;padding-top:28px;border-top:2px solid var(--line)}
 .info h2{margin-top:28px}.info>h2:first-child{margin-top:0}
 .info p{margin:0 0 12px;max-width:65ch}
@@ -115,6 +117,12 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .todo li::before{content:counter(t);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800}
 .todo strong{display:block}.todo span{color:var(--mute);font-size:16px}
 .todo a{color:var(--ink)}
+.alinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.alink{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;color:var(--ink)}
+.alink.main{background:var(--ink);color:var(--bg)}
+.alink svg{flex:none}
+.todo select{margin-top:10px}
+.info ul{margin:4px 0 14px;padding-left:20px}.info li{margin:4px 0}.info a{color:var(--ink)}
 .tip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .tip:first-of-type{border-top:0}
 .dot{width:14px;height:14px;border-radius:50%;margin-top:7px}
@@ -144,6 +152,13 @@ details ul{padding-left:20px;font-size:15px;color:var(--mute)}
     <details><summary>Wohngeld oder Grundsicherung – was passt?</summary><p>Beides gleichzeitig geht nicht. Wenn Einkommen, Wohngeld und Kinderzuschlag zusammen den Bedarf decken, gehen Wohngeld und Kinderzuschlag vor. Reicht das nicht, ist das Jobcenter mit der Grundsicherung zuständig.</p></details>
     <details><summary>Wie hoch ist die Grundsicherung (Bürgergeld) 2026?</summary><p>Der Regelbedarf beträgt 563 Euro für Alleinstehende und 506 Euro je Partner. Für Kinder gibt es je nach Alter 357 bis 471 Euro, für junge Erwachsene im Haushalt 451 Euro. Dazu kommen Miete und Heizung in angemessener Höhe.</p></details>
     <details><summary>Ist das Ergebnis verbindlich?</summary><p>Nein. Der Leistungs-Check ist eine Schätzung und keine Beratung. Wie viel du wirklich bekommst, entscheiden Familienkasse, Wohngeldstelle oder Jobcenter.</p></details>
+    <details><summary>Wo stelle ich den Antrag?</summary><p>Kindergeld und Kinderzuschlag bei der Familienkasse, Wohngeld bei der Wohngeldstelle deiner Stadt oder Gemeinde, Grundsicherung beim Jobcenter. Alle Anträge gehen online oder mit einem Papier-Formular.</p>
+      <ul>
+        <li>Kindergeld: <a href="https://www.arbeitsagentur.de/familie-und-kinder/eservices-fuer-familien">Online-Antrag</a> · <a href="https://www.arbeitsagentur.de/familie-und-kinder/downloads-familie-und-kinder/formulare-kindergeld">Formulare (PDF)</a></li>
+        <li>Kinderzuschlag: <a href="https://www.arbeitsagentur.de/familie-und-kinder/eservices-fuer-familien">Online-Antrag</a> · <a href="https://www.arbeitsagentur.de/familie-und-kinder/downloads-familie-und-kinder/formulare-kinderzuschlag">Formulare (PDF)</a> · <a href="https://www.arbeitsagentur.de/familie-und-kinder/kinderzuschlag-verstehen/kiz-lotse">KiZ-Lotse</a></li>
+        <li>Wohngeld: <a href="https://verwaltung.bund.de/leistungsverzeichnis/de/leistung/99107023037000">Zuständige Wohngeldstelle finden</a></li>
+        <li>Grundsicherung: <a href="https://www.arbeitsagentur.de/grundsicherung/grundsicherungsgeld-beantragen">Online-Antrag</a> · <a href="https://www.arbeitsagentur.de/grundsicherung/finanziell-absichern/antrag-bescheid">Antrag als PDF</a></li>
+      </ul></details>
     <details><summary>Werden meine Angaben gespeichert?</summary><p>Nein. Es gibt keine Anmeldung, und nichts wird verschickt. Deine Antworten bleiben nur im Browser auf deinem Gerät.</p></details>
     <p class="small">Stand der Werte: Dezember 2026.</p>
   </section>
@@ -238,6 +253,42 @@ const svg=d=>`<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"
 const ICO_MINUS=svg('<path d="M4.5 10h11"/>'), ICO_PLUS=svg('<path d="M4.5 10h11M10 4.5v11"/>');
 const ICO_WARN=`<svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:1px"><circle cx="10" cy="10" r="8"/><path d="M10 6v5M10 14v.01"/></svg>`;
 
+/* ---------- Offizielle Anträge (geprüft 01.12.2026) ---------- */
+const AA='https://www.arbeitsagentur.de';
+const ANTRAG={
+  kg:[['Online-Antrag',AA+'/familie-und-kinder/eservices-fuer-familien'],['Formulare (PDF)',AA+'/familie-und-kinder/downloads-familie-und-kinder/formulare-kindergeld']],
+  kiz:[['Online-Antrag',AA+'/familie-und-kinder/eservices-fuer-familien'],['Formulare (PDF)',AA+'/familie-und-kinder/downloads-familie-und-kinder/formulare-kinderzuschlag'],['KiZ-Lotse',AA+'/familie-und-kinder/kinderzuschlag-verstehen/kiz-lotse']],
+  gs:[['Online-Antrag',AA+'/grundsicherung/grundsicherungsgeld-beantragen'],['Antrag als PDF',AA+'/grundsicherung/finanziell-absichern/antrag-bescheid']]
+};
+const LAENDER=[
+ ['Baden-Württemberg','https://www.service-bw.de/zufi/leistungen/96'],
+ ['Bayern','https://www.stmb.bayern.de/wohnen/wohnraum_nutzen/wohngeld/index.php'],
+ ['Berlin','https://service.berlin.de/dienstleistung/120656/'],
+ ['Brandenburg','https://mil.brandenburg.de/mil/de/themen/wohnen/wohn-und-mietrecht/wohngeld/'],
+ ['Bremen','https://www.service.bremen.de/dienstleistungen/wohngeld-mietzuschuss-beantragen-10796'],
+ ['Hamburg','https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-stadtentwicklung-und-wohnen/themen/wohnen/wohnfoerderung/wohngeld'],
+ ['Hessen','https://wirtschaft.hessen.de/wohnen-bauen/bezahlbarer-wohnraum-in-hessen/wohngeld'],
+ ['Mecklenburg-Vorpommern','https://www.regierung-mv.de/Landesregierung/im/Bau/wohnen/wohngeld/wohngeldformulare/'],
+ ['Niedersachsen','https://service.niedersachsen.de/detail?searchtext=&pstId=8665924&clearAreaId=true'],
+ ['Nordrhein-Westfalen','https://www.mhkbd.nrw/themen/bau/wohnen/wohngeld'],
+ ['Rheinland-Pfalz','https://service.rlp.de/detail?areaId=&infotype=0&ouId=&pstId=230369127'],
+ ['Saarland','https://service.saarland.de/detail?pstCatId=100048521&pstId=100430280'],
+ ['Sachsen','https://bauen-wohnen.sachsen.de/wohngeld-5990.html'],
+ ['Sachsen-Anhalt','https://buerger.sachsen-anhalt.de/detail?pstId=183735'],
+ ['Schleswig-Holstein','https://zufish.schleswig-holstein.de/detail?pstId=8938711'],
+ ['Thüringen','https://buerger.thueringen.de/detail?pstId=355532']
+];
+const WG_FINDER='https://verwaltung.bund.de/leistungsverzeichnis/de/leistung/99107023037000';
+const ICO_OUT=`<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v12h12v-4M11 4h5v5M16 4l-7 7"/></svg>`;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const alink=(l,u,main)=>`<a class="alink${main?' main':''}" href="${esc(u)}" target="_blank" rel="noopener">${l}${ICO_OUT}<span class="sr">(öffnet neues Fenster)</span></a>`;
+const links=arr=>`<div class="alinks">${arr.map(([l,u],i)=>alink(l,u,i===0)).join('')}</div>`;
+function wgLinks(){
+  const sel=LAENDER.find(x=>x[0]===s.land);
+  return `<label class="sr" for="land">Bundesland</label><select id="land"><option value="">Bundesland wählen …</option>${LAENDER.map(([n])=>`<option ${s.land===n?'selected':''}>${n}</option>`).join('')}</select>
+   <div class="alinks" id="wglinks">${sel?alink('Wohngeld in '+sel[0],sel[1],true):''}${alink('Zuständige Stelle finden',WG_FINDER,!sel)}</div>`;
+}
+
 /* ---------- Fragen ---------- */
 const STEPS=[
  {q:'Wohnst du allein oder mit Partner(in)?',hint:'Gemeint ist: Wer wohnt mit dir zusammen und teilt das Geld?',
@@ -301,10 +352,10 @@ function result(){
   const r=calc(st),total=r.best==='A'?r.varA:r.varB,n=Math.max(1,people());
   const got=r.best==='A'?[['Grundsicherung',r.bg],['Kindergeld',r.kg]]:[['Kindergeld',r.kg],['Kinderzuschlag',r.kiz],['Wohngeld',r.wg]];
   const todo=[];
-  if(r.best==='A'&&r.bg>0)todo.push(['Grundsicherung beim Jobcenter beantragen','Online oder vor Ort. Bring Mietvertrag, Kontoauszüge und Ausweis mit.','https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/buergergeld']);
-  if(r.kg>0)todo.push(['Kindergeld bei der Familienkasse','Nur wenn du es noch nicht bekommst.','https://www.arbeitsagentur.de/familie-und-kinder']);
-  if(r.best==='B'&&r.kiz>0)todo.push(['Kinderzuschlag bei der Familienkasse beantragen','Geht online. Gilt meistens für 6 Monate.','https://www.arbeitsagentur.de/familie-und-kinder']);
-  if(r.best==='B'&&r.wg>0)todo.push(['Wohngeld bei deiner Stadt oder Gemeinde beantragen','Bei der Wohngeldstelle. Gezahlt wird ab dem Monat des Antrags – also nicht warten.','']);
+  if(r.best==='A'&&r.bg>0)todo.push(['Grundsicherung beim Jobcenter beantragen','Online oder mit dem Papier-Antrag. Bring Mietvertrag, Kontoauszüge und Ausweis mit.',links(ANTRAG.gs)]);
+  if(r.kg>0)todo.push(['Kindergeld bei der Familienkasse beantragen','Nur wenn du es noch nicht bekommst. Rückwirkend gibt es höchstens 6 Monate.',links(ANTRAG.kg)]);
+  if(r.best==='B'&&r.kiz>0)todo.push(['Kinderzuschlag bei der Familienkasse beantragen','Geht online. Gilt meistens für 6 Monate. Nicht rückwirkend – also bald stellen.',links(ANTRAG.kiz)]);
+  if(r.best==='B'&&r.wg>0)todo.push(['Wohngeld bei deiner Stadt oder Gemeinde beantragen','Bei der Wohngeldstelle. Gezahlt wird ab dem Monat des Antrags – also nicht warten. Wähle dein Bundesland:',wgLinks()]);
   // Spar-Tipps
   const tips=[];
   const rw=STROM_RW[Math.min(5,n)-1],fair=Math.round(rw*STROM_CT/100/12+STROM_GP),sp=v(s.strom);
@@ -320,7 +371,7 @@ function result(){
    <section class="card">
    <div class="hero"><h1 tabindex="-1" style="font-size:18px;margin:0;letter-spacing:0">${total>0?'Dir stehen wahrscheinlich zu:':'Nach dieser Schätzung:'}</h1><div class="num">${total>0?'ca. '+eur(total):'0 €'}</div><p class="s">${total>0?'pro Monat, zusätzlich zu deinem Einkommen':'Dein Einkommen ist wahrscheinlich zu hoch. Die Spar-Tipps unten helfen trotzdem.'}</p></div>
    ${total>0?`<div class="box"><h2>Das ist drin</h2><ul class="list">${got.filter(g=>g[1]>0).map(([t,x])=>`<li><span>${t}</span><b>${eur(x)}</b></li>`).join('')}</ul></div>`:''}
-   ${todo.length?`<div class="box"><h2>Das musst du jetzt tun</h2><ol class="todo">${todo.map(([t,d,u])=>`<li><div><strong>${u?`<a href="${u}">${t}</a>`:t}</strong><span>${d}</span></div></li>`).join('')}</ol>
+   ${todo.length?`<div class="box"><h2>Das musst du jetzt tun</h2><ol class="todo">${todo.map(([t,d,l])=>`<li><div><strong>${t}</strong><span>${d}</span>${l}</div></li>`).join('')}</ol>
      <p class="small">Tipp: Lieber einen Antrag zu viel stellen. Ob es klappt, prüft das Amt.</p></div>`:''}
    ${tips.length?`<div class="box"><h2>Spar-Tipps</h2>${tips.map(([c,t,d])=>`<div class="tip"><span class="dot" style="background:var(--${c==='ok'?'good':'warn'})"></span><div><strong class="${c}">${t}</strong><br><span class="small">${d}</span></div></div>`).join('')}</div>`:''}
    <div class="box"><h2>Wichtig</h2><p class="small" style="margin:0">Das ist eine Schätzung, keine Beratung. Wie viel du wirklich bekommst, entscheidet das Amt.${r.best==='A'?' Wohngeld und Kinderzuschlag reichen bei dir wahrscheinlich nicht – darum ist das Jobcenter zuständig.':r.bg>0?' Wohngeld und Kinderzuschlag reichen bei dir – dann sind sie vor dem Jobcenter dran.':''}</p>
@@ -372,7 +423,10 @@ app.addEventListener('input',e=>{
   app.querySelectorAll(`.chip[data-set="${t.id}"]`).forEach(c=>c.setAttribute('aria-pressed','false'));
   if(t.id==='heiz')app.querySelector('[data-act=heizunk]')?.setAttribute('aria-pressed','false');
 });
-app.addEventListener('change',e=>{if(e.target.id==='stufe'){s.stufe=+e.target.value;save()}});
+app.addEventListener('change',e=>{
+  if(e.target.id==='stufe'){s.stufe=+e.target.value;save()}
+  if(e.target.id==='land'){s.land=e.target.value;save();const w=app.querySelector('#wglinks');if(w)w.outerHTML=wgLinks().replace(/^[\s\S]*?(<div class="alinks" id="wglinks">)/,'$1')}
+});
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();app.querySelector('[data-act=next]')?.click()}});
 window.__calc=calc;window.__wg=wohngeld;window.__go=go;
 view();
