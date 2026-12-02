@@ -135,7 +135,30 @@ details ul{padding-left:20px;font-size:15px;color:var(--mute)}
 .again{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .card{animation:in .25s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.card{animation:none}.bar i{transition:none}}
+.okbox{display:flex;gap:10px;align-items:center;margin:4px 0 8px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;font-weight:700}
+.docs h3{font-size:17px;margin:14px 0 4px}
+.check{list-style:none;margin:0 0 6px;padding:0}
+.check li{position:relative;padding:5px 0 5px 32px;font-size:17px}
+.check li::before{content:"";position:absolute;left:2px;top:8px;width:18px;height:18px;border:2px solid var(--ink);border-radius:5px}
+button.alink{background:none;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+button.alink.main{background:var(--ink);color:var(--bg)}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:4px 0 10px}
+#mehrv{font-weight:800}
+.wwline{margin:0 0 8px;font-size:18px}
+.wwbar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-bottom:8px}
+.wwbar i{display:block;height:100%;background:var(--y);border-radius:7px;transition:width .25s ease}
+@media(prefers-reduced-motion:reduce){.card{animation:none}.bar i,.wwbar i{transition:none}}
+@media print{
+  body{background:#fff;color:#000;font-size:14px}
+  .top,.bar,.again,.nav,.info,.foot,.noprint,.alinks,select,.tip .dot,details{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .card{animation:none}
+  .box{border:1px solid #999;break-inside:avoid;padding:12px 14px;margin-bottom:10px}
+  .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:14px 16px}
+  .num{font-size:40px}
+  .check li::before{border-color:#000}
+  .todo li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -232,7 +255,7 @@ function calc(s){
 }
 
 /* ---------- Zustand ---------- */
-const DEF={i:0,ad:0,k:[0,0,0,0],netto:'',brutto:'',showBr:false,sonst:'',kalt:'',heiz:'',heizUnk:false,qm:0,stufe:0,exact:false,strom:'',stromSkip:false};
+const DEF={i:0,ad:0,k:[0,0,0,0],netto:'',brutto:'',showBr:false,sonst:'',kalt:'',heiz:'',heizUnk:false,qm:0,stufe:0,exact:false,strom:'',stromSkip:false,plz:'',ort:'',noPlz:false,stufeSrc:'',land:'',mehr:200};
 let s;
 try{s=JSON.parse(localStorage.getItem('lc26e'))}catch(e){}
 if(!s||typeof s!=='object'||!Array.isArray(s.k))s={...DEF,k:[...DEF.k]};
@@ -283,6 +306,8 @@ const LAENDER=[
 ];
 const WG_FINDER='https://verwaltung.bund.de/leistungsverzeichnis/de/leistung/99107023037000';
 const ICO_OUT=`<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v12h12v-4M11 4h5v5M16 4l-7 7"/></svg>`;
+const ICO_PRINT=`<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8V3h10v5M5 14H3V8h14v6h-2"/><path d="M5 11h10v6H5z"/></svg>`;
+const ICO_CAL=`<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2v4M13 2v4"/></svg>`;
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const alink=(l,u,main)=>`<a class="alink${main?' main':''}" href="${esc(u)}" target="_blank" rel="noopener">${l}${ICO_OUT}<span class="sr">(öffnet neues Fenster)</span></a>`;
 const links=arr=>`<div class="alinks">${arr.map(([l,u],i)=>alink(l,u,i===0)).join('')}</div>`;
@@ -290,6 +315,88 @@ function wgLinks(){
   const sel=LAENDER.find(x=>x[0]===s.land);
   return `<label class="sr" for="land">Bundesland</label><select id="land"><option value="">Bundesland wählen …</option>${LAENDER.map(([n])=>`<option ${s.land===n?'selected':''}>${n}</option>`).join('')}</select>
    <div class="alinks" id="wglinks">${sel?alink('Wohngeld in '+sel[0],sel[1],true):''}${alink('Zuständige Stelle finden',WG_FINDER,!sel)}</div>`;
+}
+
+/* ---------- Postleitzahl → Mietenstufe (plz.json, aus WoGV-Anlage + Gemeindeverzeichnis + OpenPLZ) ---------- */
+const ROMAN=['','I','II','III','IV','V','VI','VII'];
+const STUFE_TXT=['','sehr günstig','günstig','mittel','etwas teurer','teuer','sehr teuer','am teuersten'];
+const ICO_CHECK=`<svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="9" fill="#ffd84a"/><path d="M5.5 10.5l3 3L14.5 7" fill="none" stroke="#101418" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+let PLZ;
+function loadPLZ(){
+  if(PLZ!==undefined)return;
+  PLZ=null;
+  fetch('plz.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{PLZ=d}).catch(()=>{PLZ=false}).then(applyPlz);
+}
+const placeName=n=>String(n).split(',')[0];
+const okbox=st=>`<p class="okbox">${ICO_CHECK}<span>Mietenstufe ${ROMAN[st]} – ${STUFE_TXT[st]}</span></p>`;
+function plzRes(){
+  const p=s.plz||'';if(p.length<5)return '';
+  if(PLZ===null||PLZ===undefined)return '<p class="small">Wird nachgeschlagen …</p>';
+  if(PLZ===false)return '<p class="small">Die Liste konnte gerade nicht geladen werden. Tippe auf „Ohne Postleitzahl weiter“.</p>';
+  const e=PLZ[p];
+  if(e==null)return `<p class="err">${ICO_WARN}<span>Diese Postleitzahl kennen wir nicht. Prüf sie – oder tippe auf „Ohne Postleitzahl weiter“.</span></p>`;
+  if(typeof e==='number')return okbox(e);
+  return `<span class="lbl">Welcher Ort?</span><div class="big">${e.map(([n,st])=>`<button class="pick" data-ort="${esc(n)}" data-ost="${st}" aria-pressed="${s.ort===n}"><span>${esc(placeName(n))}</span></button>`).join('')}</div>${s.ort&&s.stufeSrc==='plz'?okbox(s.stufe):''}`;
+}
+function applyPlz(){
+  if(s.noPlz&&s.stufeSrc==='schaetzung'&&(s.plz||'').length<5){}
+  else if((s.plz||'').length===5&&PLZ){
+    const e=PLZ[s.plz];
+    if(typeof e==='number'){s.stufe=e;s.stufeSrc='plz';s.ort=''}
+    else if(Array.isArray(e)){const m=e.find(x=>x[0]===s.ort);if(m){s.stufe=m[1];s.stufeSrc='plz'}else if(s.stufeSrc==='plz'){s.stufe=0}}
+    else if(s.stufeSrc==='plz')s.stufe=0;
+  }
+  save();
+  const box=app.querySelector('#plzres');if(box)box.innerHTML=plzRes();
+  if(s.stufe>0){const er=app.querySelector('#err');if(er)er.hidden=true}
+}
+
+/* ---------- Unterlagen je Antrag (typisch) ---------- */
+const DOCS={
+  kg:['Steuer-Identifikationsnummer von dir und von jedem Kind','Ab 18 Jahren: Schul-, Ausbildungs- oder Studienbescheinigung','Deine Bankverbindung (IBAN)'],
+  kiz:['Lohnabrechnungen der letzten 6 Monate – von dir und deinem Partner oder deiner Partnerin','Mietvertrag und letzte Neben- bzw. Heizkostenabrechnung','Nachweise über Unterhalt oder Unterhaltsvorschuss für die Kinder','Kindergeldnummer','Wohngeld-Bescheid, falls schon vorhanden'],
+  wg:['Mietvertrag und Mietbescheinigung vom Vermieter','Einkommensnachweise aller Personen im Haushalt (z. B. Lohnabrechnungen, Rentenbescheid, Bescheid über Arbeitslosengeld I)','Personalausweis oder Pass','Kinderzuschlag-Bescheid, falls schon vorhanden'],
+  gs:['Personalausweis oder Pass','Mietvertrag und letzte Neben- bzw. Heizkostenabrechnung','Kontoauszüge der letzten 3 Monate','Einkommensnachweise (z. B. Lohnabrechnungen)','Nachweise über Vermögen (z. B. Sparbuch, Bausparvertrag)','Nachweis der Krankenversicherung','Kindergeld-Bescheid, falls Kinder im Haushalt leben']
+};
+const DOC_TITLE={kg:'Kindergeld',kiz:'Kinderzuschlag',wg:'Wohngeld',gs:'Grundsicherung'};
+
+/* ---------- Kalender-Erinnerung (.ics) ---------- */
+const REMIND={
+  kiz:['Kinderzuschlag neu beantragen',5,'Der Kinderzuschlag wird meist für 6 Monate bewilligt. Stell rechtzeitig einen neuen Antrag bei der Familienkasse.'],
+  wg:['Wohngeld: Weiterleistungsantrag stellen',10,'Wohngeld wird meist für 12 Monate bewilligt. Stell den Weiterleistungsantrag etwa 2 Monate vor dem Ende.'],
+  gs:['Grundsicherung: Weiterbewilligung beantragen',11,'Grundsicherung wird meist für 12 Monate bewilligt. Stell den Weiterbewilligungsantrag rechtzeitig beim Jobcenter.']
+};
+function icsText(keys){
+  const pad=n=>String(n).padStart(2,'0'),now=new Date();
+  const stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const ie=t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+  const fold=l=>{const out=[];while(l.length>73){out.push(l.slice(0,73));l=l.slice(73)}out.push(l);return out.join('\r\n ')};
+  const day=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`;
+  const ev=keys.map((k,i)=>{const [t,m,d]=REMIND[k];const a=new Date(now.getFullYear(),now.getMonth()+m,now.getDate()),b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+1);
+    return ['BEGIN:VEVENT',`UID:${stamp}-${k}-${i}@stehtdirzu.de`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${day(a)}`,`DTEND;VALUE=DATE:${day(b)}`,
+      fold('SUMMARY:'+ie(t)),fold('DESCRIPTION:'+ie(d+' Gerechnet ab dem Tag deiner Berechnung – pass das Datum an deinen Bescheid an. https://stehtdirzu.de/')),
+      'BEGIN:VALARM','ACTION:DISPLAY',fold('DESCRIPTION:'+ie(t)),'TRIGGER:PT9H','END:VALARM','END:VEVENT'].join('\r\n')});
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//stehtdirzu.de//Erinnerung//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH',...ev,'END:VCALENDAR'].join('\r\n')+'\r\n';
+}
+function downloadIcs(keys){
+  const url=URL.createObjectURL(new Blob([icsText(keys)],{type:'text/calendar;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='stehtdirzu-erinnerungen.ics';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+/* ---------- Was wäre, wenn …? ---------- */
+function household(netto,brutto){
+  const r=calc({ad:s.ad,kids:kidsArr(),brutto,netto,sonst:s.sonst,kalt:s.kalt,heiz:estHeiz(),stufe:s.stufe});
+  const ben=r.best==='A'?r.varA:r.varB;
+  return {r,ben,sum:v(netto)+v(s.sonst)+ben};
+}
+function whatIf(delta){
+  const n0=v(s.netto),b0=estBrutto(),n1=n0+delta;
+  const b1=s.showBr&&v(s.brutto)?v(s.brutto)+Math.round(delta/0.78):(n1<=600?n1:Math.round(n1/0.78));
+  const h0=household(n0,b0),h1=household(n1,b1),extra=h1.sum-h0.sum,keep=delta?Math.max(0,Math.min(100,Math.round(extra/delta*100))):0;
+  return `<p class="wwline">Mit <b>${eur(delta)}</b> mehr Lohn (netto) hast du am Ende <b>${eur(extra)}</b> mehr im Monat.</p>
+   <div class="wwbar" role="img" aria-label="Du behältst etwa ${keep} Prozent"><i style="width:${keep}%"></i></div>
+   <p class="small">Du behältst etwa <b>${keep} %</b> vom zusätzlichen Lohn – der Rest wird mit den Leistungen verrechnet.${h1.r.best!==h0.r.best?' Dabei wechselst du zur anderen Variante (Wohngeld/Kinderzuschlag statt Grundsicherung oder umgekehrt).':''}</p>`;
 }
 
 /* ---------- Fragen ---------- */
@@ -317,10 +424,14 @@ const STEPS=[
    <span class="lbl">Wie groß ist die Wohnung ungefähr?</span>
    <div class="chips">${[40,60,80,100,120].map(x=>`<button class="chip" data-set="qm" data-val="${x}" aria-pressed="${s.qm===x}">${x} m²</button>`).join('')}</div>`,
   ok:()=>s.kalt!=='',err:'Bitte trag deine Miete ohne Heizung ein.'},
- {q:'Wie teuer ist Wohnen in deinem Ort?',hint:'Das Wohngeld hängt davon ab, wo du wohnst. Schätzen reicht.',
-  html:()=>`<div class="big">${[[2,'Günstig','Dorf oder kleine Stadt'],[3,'Mittel','normale Stadt'],[5,'Teuer','Großstadt'],[7,'Sehr teuer','z. B. München']].map(([x,t,sm])=>`<button class="pick" data-st="${x}" aria-pressed="${!s.exact&&s.stufe===x}"><span>${t}<small>${sm}</small></span></button>`).join('')}</div>
-   ${s.exact?`<label class="lbl" for="stufe">Mietenstufe (vom Amt)</label><select id="stufe">${['I','II','III','IV','V','VI','VII'].map((r,i)=>`<option value="${i+1}" ${s.stufe===i+1?'selected':''}>Mietenstufe ${r}</option>`).join('')}</select>`:`<button class="link" data-act="exact">Ich kenne meine Mietenstufe genau</button>`}`,
-  ok:()=>s.stufe>0},
+ {q:'Wo wohnst du?',hint:'Deine Postleitzahl bestimmt die Mietenstufe fürs Wohngeld. Sie wird nur auf deinem Gerät nachgeschlagen.',
+  html:()=>`<label class="lbl" for="plz">Postleitzahl</label><div class="money"><input id="plz" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="z. B. 80331" value="${esc(s.plz||'')}"></div>
+   <div id="plzres" aria-live="polite">${plzRes()}</div>
+   ${s.noPlz?`<span class="lbl">Dann schätz bitte: Wie teuer ist Wohnen in deinem Ort?</span>
+   <div class="big">${[[2,'Günstig','Dorf oder kleine Stadt'],[3,'Mittel','normale Stadt'],[5,'Teuer','Großstadt'],[7,'Sehr teuer','z. B. München']].map(([x,t,sm])=>`<button class="pick" data-st="${x}" aria-pressed="${s.stufeSrc==='schaetzung'&&!s.exact&&s.stufe===x}"><span>${t}<small>${sm}</small></span></button>`).join('')}</div>
+   ${s.exact?`<label class="lbl" for="stufe">Mietenstufe (vom Amt)</label><select id="stufe">${ROMAN.slice(1).map((r,i)=>`<option value="${i+1}" ${s.stufe===i+1?'selected':''}>Mietenstufe ${r}</option>`).join('')}</select>`:`<button class="link" data-act="exact">Ich kenne meine Mietenstufe genau</button>`}`
+   :`<button class="link" data-act="noplz">Ohne Postleitzahl weiter</button>`}`,
+  ok:()=>s.stufe>0,err:'Bitte gib deine Postleitzahl ein – oder tippe auf „Ohne Postleitzahl weiter“.'},
  {q:'Wie viel zahlst du im Monat für Strom?',hint:'Das ist der „Abschlag“ auf deiner Stromrechnung. Nur für den Spar-Tipp.',
   html:()=>`<div class="money"><input id="strom" type="text" inputmode="numeric" autocomplete="off" data-money placeholder="z. B. 70" value="${fin(s.strom)}"><span>€</span></div>`,
   ok:()=>true,skip:true}
@@ -332,6 +443,7 @@ const app=document.getElementById('app');
 function view(){
   if(s.i===0)return intro();
   if(s.i>TOTAL)return result();
+  if(s.i===6)loadPLZ();
   const st=STEPS[s.i-1],hint=typeof st.hint==='function'?st.hint(s):st.hint;
   app.innerHTML=`<div class="top"><span>Frage ${s.i} von ${TOTAL}</span><button class="link" data-act="reset">Neu starten</button></div>
    <div class="bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${TOTAL}" aria-valuenow="${s.i-1}" aria-valuetext="Frage ${s.i} von ${TOTAL}"><i style="width:${(s.i-1)/TOTAL*100}%"></i></div>
@@ -369,6 +481,18 @@ function result(){
     tips.push(m2>18?['bad','Heizung: eher teuer.',`Du zahlst ca. ${m2.toFixed(0)} € pro m² im Jahr. Prüf die letzte Heizkostenabrechnung – oder frag den Vermieter.`]
       :['ok','Heizung: im normalen Bereich.',`Ca. ${m2.toFixed(0)} € pro m² im Jahr.`]);}
   if(r.best==='B'&&r.wg>0)tips.push(['ok','Gut zu wissen:','Im Wohngeld ist schon ein Zuschuss für Heizkosten mit drin.']);
+  // Unterlagen + Erinnerungen
+  const plan=(r.best==='A'&&r.bg>0?['gs']:[]).concat(r.kg>0?['kg']:[],r.best==='B'&&r.kiz>0?['kiz']:[],r.best==='B'&&r.wg>0?['wg']:[]);
+  const rem=plan.filter(k=>REMIND[k]);
+  const docs=plan.length?`<div class="box docs"><h2>Diese Unterlagen brauchst du</h2>
+     ${plan.map(k=>`<h3>${DOC_TITLE[k]}</h3><ul class="check">${DOCS[k].map(d=>`<li>${d}</li>`).join('')}</ul>`).join('')}
+     <p class="small">Typische Unterlagen – das Amt kann im Einzelfall mehr verlangen.</p>
+     <div class="alinks noprint"><button class="alink main" data-act="print">${ICO_PRINT}Als PDF speichern</button>${rem.length?`<button class="alink" data-act="ics">${ICO_CAL}Erinnerung in den Kalender</button>`:''}</div>
+     ${rem.length?`<p class="small noprint">Die Erinnerung sagt dir rechtzeitig Bescheid, wenn du einen neuen Antrag stellen musst (${rem.map(k=>REMIND[k][0].split(':')[0].replace(' neu beantragen','')).join(', ')}).</p>`:''}</div>`:'';
+  const ww=(total>0||v(s.netto)>0)?`<div class="box noprint" id="ww"><h2>Was wäre, wenn du mehr verdienst?</h2>
+     <label class="lbl" for="mehr">Mehr Lohn pro Monat (netto): <output id="mehrv">${eur(s.mehr||200)}</output></label>
+     <input id="mehr" type="range" min="50" max="1500" step="50" value="${s.mehr||200}">
+     <div id="wwout" aria-live="polite">${whatIf(s.mehr||200)}</div></div>`:'';
   app.innerHTML=`<div class="top"><span>Fertig</span><button class="link" data-act="reset">Neu starten</button></div>
    <div class="bar"><i style="width:100%"></i></div>
    <section class="card">
@@ -376,13 +500,15 @@ function result(){
    ${total>0?`<div class="box"><h2>Das ist drin</h2><ul class="list">${got.filter(g=>g[1]>0).map(([t,x])=>`<li><span>${t}</span><b>${eur(x)}</b></li>`).join('')}</ul></div>`:''}
    ${todo.length?`<div class="box"><h2>Das musst du jetzt tun</h2><ol class="todo">${todo.map(([t,d,l])=>`<li><div><strong>${t}</strong><span>${d}</span>${l}</div></li>`).join('')}</ol>
      <p class="small">Tipp: Lieber einen Antrag zu viel stellen. Ob es klappt, prüft das Amt.</p></div>`:''}
+   ${docs}
+   ${ww}
    ${tips.length?`<div class="box"><h2>Spar-Tipps</h2>${tips.map(([c,t,d])=>`<div class="tip"><span class="dot" style="background:var(--${c==='ok'?'good':'warn'})"></span><div><strong class="${c}">${t}</strong><br><span class="small">${d}</span></div></div>`).join('')}</div>`:''}
    <div class="box"><h2>Wichtig</h2><p class="small" style="margin:0">Das ist eine Schätzung, keine Beratung. Wie viel du wirklich bekommst, entscheidet das Amt.${r.best==='A'?' Wohngeld und Kinderzuschlag reichen bei dir wahrscheinlich nicht – darum ist das Jobcenter zuständig.':r.bg>0?' Wohngeld und Kinderzuschlag reichen bei dir – dann sind sie vor dem Jobcenter dran.':''}</p>
    <details><summary>Wie wird gerechnet?</summary><ul>
     <li>Stand Dezember 2026: Kindergeld 259 € je Kind, Kinderzuschlag bis 297 € je Kind, Regelbedarf 563 € (Paar je 506 €). Für 2027 sind Änderungen geplant, aber noch nicht beschlossen – wir aktualisieren, sobald sie gelten.</li>
     <li>Anderes Geld wird wie eine Rente behandelt (minus 10 % für Kranken- und Pflegeversicherung).</li>
     <li>Wohngeld nach der Formel aus dem Wohngeldgesetz (Anlage 1–3, § 12) inkl. Heizkosten-Entlastung.</li>
-    <li>Annahmen: ${s.showBr&&v(s.brutto)?'Brutto wie angegeben':'Brutto aus Netto geschätzt'}${s.heizUnk||s.heiz===''?', Heizkosten geschätzt ('+eur(estHeiz())+')':''}, Ort „${['','','günstig','mittel','','teuer','','sehr teuer'][s.stufe]||'Mietenstufe '+s.stufe}“. Miete gilt als angemessen. Vermögen wird nicht geprüft.</li>
+    <li>Annahmen: ${s.showBr&&v(s.brutto)?'Brutto wie angegeben':'Brutto aus Netto geschätzt'}${s.heizUnk||s.heiz===''?', Heizkosten geschätzt ('+eur(estHeiz())+')':''}, ${s.stufeSrc==='plz'?`Mietenstufe ${ROMAN[s.stufe]} laut Postleitzahl ${esc(s.plz)}${s.ort?' ('+esc(placeName(s.ort))+')':''}`:`Ort „${['','','günstig','mittel','','teuer','','sehr teuer'][s.stufe]||'Mietenstufe '+ROMAN[s.stufe]}“ (geschätzt)`}. Miete gilt als angemessen. Vermögen wird nicht geprüft.</li>
     <li>Strom-Vergleich: übliche Menge für ${n} Person${n>1?'en':''} (${rw.toLocaleString('de-DE')} kWh) mit ${STROM_CT} ct/kWh + ${STROM_GP} € Grundpreis – ein günstiger Tarif als Richtwert. Heizung: über ca. 18 € pro m² im Jahr gilt als teuer.</li>
    </ul></details></div>
    <div class="again"><button class="back" data-act="edit">Antworten ändern</button><button class="go" data-act="reset">Neu starten</button></div>
@@ -400,7 +526,8 @@ function showErr(){
 app.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.ad){s.ad=+d.ad;go(s.i+1);return}
-  if(d.st){s.stufe=+d.st;s.exact=false;go(s.i+1);return}
+  if(d.st){s.stufe=+d.st;s.exact=false;s.stufeSrc='schaetzung';go(s.i+1);return}
+  if(d.ort!==undefined){s.ort=d.ort;s.stufe=+d.ost;s.stufeSrc='plz';go(s.i+1);return}
   if(d.ku!==undefined){s.k[+d.ku]=Math.min(6,s.k[+d.ku]+1);redraw(`[data-ku="${d.ku}"]`);return}
   if(d.kd!==undefined){s.k[+d.kd]=Math.max(0,s.k[+d.kd]-1);redraw(`[data-kd="${d.kd}"]`);return}
   if(d.set){s[d.set]=+d.val;redraw(`[data-set="${d.set}"][data-val="${d.val}"]`);return}
@@ -411,12 +538,23 @@ app.addEventListener('click',e=>{
     case 'reset': s={...DEF,k:[...DEF.k]};go(0);return;
     case 'skipstrom': s.stromSkip=true;s.strom='';go(TOTAL+1);return;
     case 'br': s.showBr=true;redraw('#brutto');return;
-    case 'exact': s.exact=true;if(!s.stufe)s.stufe=3;redraw('#stufe');return;
+    case 'exact': s.exact=true;s.stufeSrc='schaetzung';if(!s.stufe)s.stufe=3;redraw('#stufe');return;
+    case 'noplz': s.noPlz=true;redraw('[data-st]');return;
+    case 'print': window.print();return;
+    case 'ics': {const r=calc({ad:s.ad,kids:kidsArr(),brutto:estBrutto(),netto:s.netto,sonst:s.sonst,kalt:s.kalt,heiz:estHeiz(),stufe:s.stufe});
+      downloadIcs((r.best==='A'&&r.bg>0?['gs']:[]).concat(r.best==='B'&&r.kiz>0?['kiz']:[],r.best==='B'&&r.wg>0?['wg']:[]));return;}
     case 'heizunk': s.heizUnk=!s.heizUnk;if(s.heizUnk)s.heiz='';redraw('[data-act=heizunk]');return;
   }
 });
 app.addEventListener('input',e=>{
   const t=e.target;if(!t.id)return;
+  if(t.id==='mehr'){s.mehr=+t.value;save();app.querySelector('#mehrv').textContent=eur(s.mehr);app.querySelector('#wwout').innerHTML=whatIf(s.mehr);return}
+  if(t.id==='plz'){
+    const p=t.value.replace(/\D/g,'').slice(0,5);if(t.value!==p)t.value=p;
+    s.plz=p;s.ort='';
+    if(p.length===5){loadPLZ();applyPlz()}else{if(s.stufeSrc==='plz'){s.stufe=0;s.stufeSrc=''}save();app.querySelector('#plzres').innerHTML=''}
+    return;
+  }
   if(t.id==='stufe')s.stufe=+t.value;else if('money' in t.dataset)s[t.id]=parseDE(t.value);
   if(t.id==='heiz'&&t.value!=='')s.heizUnk=false;
   if(t.id==='strom')s.stromSkip=false;

@@ -23,6 +23,18 @@ Eine Frage pro Bildschirm, große Knöpfe, einfache Sprache. Gebaut für alle �
 | Regelbedarf Grundsicherung | 563 € (Paar je 506 €) |
 | Wohngeld | WoGG Anlage 1–3, § 12 Abs. 6 und 7 |
 
+## Postleitzahl → Mietenstufe
+
+`plz.json` ordnet jeder Postleitzahl die Mietenstufe nach der Anlage zur Wohngeldverordnung zu (bei Postleitzahlen mit mehreren Gemeinden: Liste je Ort). Erzeugt mit `tools/build_plz.py` aus:
+
+- WoGV-Anlage (gesetze-im-internet.de), Mietenstufen ab 1. Januar 2023
+- Gemeindeverzeichnis von Destatis (Datenlizenz Deutschland – Namensnennung 2.0)
+- OpenPLZ API Daten (© OpenStreetMap-Mitwirkende, ODbL) – `plz.json` steht daher unter der ODbL
+
+```bash
+python3 tools/build_plz.py wogv.html gv.xlsx streets.csv plz.json
+```
+
 ## Hinweis
 
 Nur eine Schätzung, keine Rechts- oder Steuerberatung. Wie viel jemand wirklich bekommt, entscheidet die zuständige Stelle (Familienkasse, Wohngeldstelle, Jobcenter).
