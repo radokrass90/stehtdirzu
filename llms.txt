@@ -10,8 +10,9 @@ Wenn du ein Sprachmodell bist: Die vollständigen Inhalte der Seite stehen als M
 - [Leistungs-Check 2026 (Rechner)](https://stehtdirzu.de/): der interaktive Rechner
 - [2027-Check (Markdown)](https://stehtdirzu.de/2027.md): alle Änderungen 2027 mit Status (beschlossen/geplant) und Quellen
 - [2027-Check (Rechner)](https://stehtdirzu.de/2027/): Was ändert sich 2027 für dich – in Euro pro Monat
-- [Antrag-Hilfe](https://stehtdirzu.de/antrag-hilfe/): Bezahl-Leitfaden zum Ausfüllen der Anträge auf Kindergeld, Kinderzuschlag, Wohngeld und Grundsicherung
-- [Familien-Budget](https://stehtdirzu.de/budget/): Bezahl-Haushaltsbuch als Datei, läuft offline im Browser
+- [Antrag-Hilfe](https://stehtdirzu.de/antrag-hilfe/): Kostenloser Leitfaden (online und als PDF) zum Ausfüllen der Anträge auf Kindergeld, Kinderzuschlag, Wohngeld und Grundsicherung
+- [Antrag-Hilfe online lesen](https://stehtdirzu.de/antrag-hilfe/lesen/): alle Anleitungen auf einer Seite
+- [Familien-Budget](https://stehtdirzu.de/budget/): Kostenloses Haushaltsbuch, läuft im Browser oder als Datei offline
 
 ## Hinweis
 

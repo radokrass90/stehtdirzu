@@ -1,6 +1,6 @@
 """Erzeugt die Verkaufsseiten /budget/ und /antrag-hilfe/ (gemeinsames Layout).
 Aufruf im Repo-Ordner:  python3 tools/build_shop.py
-Preis und Digistore24-ID kommen zur Laufzeit aus data/produkte.json (Admin-Panel)."""
+Zurzeit sind beide Produkte kostenlos (Online-Version + Download)."""
 
 def fill(s, **kw):
     for k, v in kw.items():
@@ -42,7 +42,7 @@ h2{font-size:24px;margin:44px 0 12px;font-weight:800}
 .price{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .price small{display:block;font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:10px 26px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:800;font-size:20px;text-decoration:none;border:0}
-.btn[aria-disabled=true]{background:var(--line);color:var(--mute);cursor:default}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--ink);font-size:18px}
 .note{font-size:15px;color:var(--mute);margin-top:12px}
 .shot{width:100%;height:auto;border-radius:18px;border:2px solid var(--line);display:block}
 .card{background:var(--y);color:#101418;border-radius:22px;padding:28px}
@@ -62,27 +62,20 @@ a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 <a class="brand" href="/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ffd84a"/><g fill="none" stroke="#101418" stroke-width="5.5" stroke-linecap="round"><path d="M44.6 21.4 A15 15 0 1 0 44.6 42.6"/><path d="M14 28.5 H35 M14 36 H32"/></g></svg>stehtdirzu<span class="tld">.de</span></a>
 '''
 
-BUY = '''<div class="buy"><div class="price"><span data-preis>{preis}</span><small>einmalig, kein Abo</small></div><a class="btn" data-kaufen aria-disabled="true">Bald erhältlich</a></div>
-<p class="note">Kauf und Zahlung über Digistore24 (Vertragspartner) – dort findest du AGB, Widerrufsbelehrung und Datenschutz.</p>'''
+BUY = '''<div class="buy"><div class="price"><span>Kostenlos</span><small>ohne Anmeldung, ohne E-Mail</small></div><a class="btn" href="{online}">{olabel}</a><a class="btn ghost" href="{datei}" download="{dname}">{dlabel}</a></div>'''
 
 FOOT = '''<footer class="foot"><a href="/">Leistungs-Check</a><a href="/2027/">2027-Check</a><a href="/antrag-hilfe/">Antrag-Hilfe</a><a href="/budget/">Familien-Budget</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><span>© 2026 AKRK Webs</span></footer>
 </main>
-<script>
-fetch('/data/produkte.json',{cache:'no-cache'}).then(r=>r.json()).then(all=>{const p=all['{key}'];if(!p)return;
-  document.querySelectorAll('[data-preis]').forEach(e=>e.textContent=p.preis);
-  if(p.aktiv&&/^\\d+$/.test(p.ds24))document.querySelectorAll('[data-kaufen]').forEach(a=>{a.href='https://www.digistore24.com/product/'+p.ds24;a.removeAttribute('aria-disabled');a.textContent='Jetzt kaufen';a.rel='noopener'});
-}).catch(()=>{});
-</script>
 </body>
 </html>
 '''
 
 budget = fill(HEAD, title='Familien-Budget: Wie viel darfst du heute ausgeben? | stehtdirzu.de', path='/budget/',
-  desc='Haushaltsbuch für Familien in Deutschland: zeigt jeden Tag, wie viel du noch ausgeben darfst. Mit Töpfen, Sparzielen und Fristen für Wohngeld und Kinderzuschlag. Ohne Konto, ohne Abo.',
+  desc='Haushaltsbuch für Familien in Deutschland: zeigt jeden Tag, wie viel du noch ausgeben darfst. Mit Töpfen, Sparzielen und Fristen für Wohngeld und Kinderzuschlag. Kostenlos, ohne Konto.',
   ogt='Familien-Budget: Wie viel darfst du heute ausgeben?', img='/budget/vorschau.png') + '''<div class="top"><div>
 <h1>Wie viel darfst du heute ausgeben?</h1>
-<p class="lead">Das Familien-Budget sagt es dir jeden Tag mit einer einzigen Zahl. Einfach, ohne Konto, ohne Abo – deine Daten bleiben auf deinem Gerät.</p>
-''' + fill(BUY, preis='4,99 €') + '''
+<p class="lead">Das Familien-Budget sagt es dir jeden Tag mit einer einzigen Zahl. Kostenlos, ohne Konto – deine Daten bleiben auf deinem Gerät.</p>
+''' + fill(BUY, online='/budget/app/', olabel='Jetzt öffnen', datei='/budget/app/', dname='Familien-Budget.html', dlabel='Als Datei speichern') + '''
 </div><img class="shot" src="/budget/vorschau.png" width="1200" height="820" alt="Familien-Budget: oben groß „Heute darfst du noch ausgeben: 17,03 €“, darunter Ausgabe eintragen, Einnahmen, feste Kosten und Töpfe."></div>
 <h2>Das kann das Familien-Budget</h2>
 <ul class="feat">
@@ -95,16 +88,16 @@ budget = fill(HEAD, title='Familien-Budget: Wie viel darfst du heute ausgeben? |
 <li><b>Monatsübersicht</b><span>Alle Ausgaben als Liste, als Tabelle (CSV) oder zum Ausdrucken.</span></li>
 <li><b>Privat</b><span>Kein Konto, keine Werbung, kein Internet nötig. Mit Sicherung zum Mitnehmen auf ein neues Gerät.</span></li>
 </ul>
-<h2>So bekommst du es</h2>
+<h2>So nutzt du es</h2>
 <ol class="steps">
-<li>Auf „Jetzt kaufen“ tippen und bei Digistore24 bezahlen.</li>
-<li>Du bekommst sofort einen Download-Link per E-Mail.</li>
-<li>Die Datei „Familien-Budget.html“ öffnen – sie läuft in deinem Browser, auch ohne Internet.</li>
+<li>Auf „Jetzt öffnen“ tippen – das Familien-Budget startet direkt im Browser.</li>
+<li>Oder „Als Datei speichern“: Dann läuft es auch ganz ohne Internet.</li>
+<li>Einnahmen und feste Kosten eintragen – fertig. Ab jetzt siehst du jeden Tag deine Zahl.</li>
 </ol>
 <h2>Häufige Fragen</h2>
-<details><summary>Auf welchen Geräten läuft es?</summary><p>Am besten am Computer (Windows oder Mac) in Chrome, Edge, Firefox oder Safari. Auf dem Handy ist das Öffnen von Dateien je nach Gerät eingeschränkt – darum empfehlen wir den Computer.</p></details>
+<details><summary>Auf welchen Geräten läuft es?</summary><p>Am besten am Computer (Windows oder Mac) in Chrome, Edge, Firefox oder Safari. Auf dem Handy öffnest du es am einfachsten mit „Jetzt öffnen“. Wichtig: Nutze immer denselben Browser, denn dort liegen deine Einträge.</p></details>
 <details><summary>Wo sind meine Daten?</summary><p>Nur in deinem Browser auf deinem Gerät. Wir sehen nichts davon. Mit „Sicherung speichern“ kannst du eine Kopie machen und auf einem anderen Gerät laden.</p></details>
-<details><summary>Ist das ein Abo?</summary><p>Nein. Du zahlst einmal und behältst die Datei.</p></details>
+<details><summary>Kostet das etwas?</summary><p>Nein. Das Familien-Budget ist kostenlos, ohne Anmeldung und ohne Werbung.</p></details>
 <details><summary>Brauche ich eine Bank-Verbindung?</summary><p>Nein. Du trägst Ausgaben selbst ein. Das dauert ein paar Sekunden und hilft, bewusster auszugeben.</p></details>
 ''' + fill(FOOT, key='budget')
 
@@ -112,8 +105,8 @@ antrag = fill(HEAD, title='Antrag-Hilfe: Kindergeld, Kinderzuschlag, Wohngeld, G
   desc='Schritt-für-Schritt-Anleitungen in einfacher Sprache für die Anträge auf Kindergeld, Kinderzuschlag, Wohngeld und Grundsicherung – mit Checklisten, häufigen Fehlern und Vorlage für den Widerspruch.',
   ogt='Antrag-Hilfe: Anträge Schritt für Schritt ausfüllen', img='/og-image.png') + '''<div class="top"><div>
 <h1>Anträge ausfüllen, ohne zu verzweifeln</h1>
-<p class="lead">Schritt-für-Schritt-Anleitungen in einfacher Sprache für Kindergeld, Kinderzuschlag, Wohngeld und Grundsicherung. Mit Checklisten, typischen Fehlern und einer Vorlage für den Widerspruch.</p>
-''' + fill(BUY, preis='9,99 €') + '''
+<p class="lead">Schritt-für-Schritt-Anleitungen in einfacher Sprache für Kindergeld, Kinderzuschlag, Wohngeld und Grundsicherung. Mit Checklisten, typischen Fehlern und Vorlagen für Einspruch und Widerspruch.</p>
+''' + fill(BUY, online='/antrag-hilfe/lesen/', olabel='Online lesen', datei='/antrag-hilfe/Antrag-Hilfe.pdf', dname='Antrag-Hilfe.pdf', dlabel='PDF herunterladen') + '''
 </div><div class="card"><ol>
 <li>So nutzt du die Antrag-Hilfe<small>Tipps, die für jeden Antrag gelten</small></li>
 <li>Kindergeld<small>Familienkasse</small></li>
@@ -130,15 +123,15 @@ antrag = fill(HEAD, title='Antrag-Hilfe: Kindergeld, Kinderzuschlag, Wohngeld, G
 <li><b>Fristen</b><span>Wann du neu beantragen musst und was nach dem Antrag passiert.</span></li>
 <li><b>Wenn der Bescheid falsch ist</b><span>Wie ein Widerspruch geht – mit Vorlage zum Ausfüllen.</span></li>
 </ul>
-<h2>So bekommst du sie</h2>
+<h2>So nutzt du sie</h2>
 <ol class="steps">
-<li>Auf „Jetzt kaufen“ tippen und bei Digistore24 bezahlen.</li>
-<li>Du bekommst sofort einen Download-Link per E-Mail.</li>
-<li>Die Anleitungen als PDF öffnen, am Handy lesen oder ausdrucken.</li>
+<li>„Online lesen“ oder das PDF herunterladen – kostenlos, ohne Anmeldung.</li>
+<li>Nur das Kapitel für deinen Antrag lesen. Die Checkliste abhaken.</li>
+<li>Formular daneben legen und Teil für Teil ausfüllen. Das PDF kannst du auch ausdrucken.</li>
 </ol>
 <h2>Häufige Fragen</h2>
 <details><summary>Ist das eine Rechtsberatung?</summary><p>Nein. Die Antrag-Hilfe erklärt allgemein, wie die Anträge funktionieren – wie ein Ratgeber-Buch. Für deinen Einzelfall helfen kostenlos zum Beispiel Beratungsstellen der Sozialverbände, der Caritas oder der Diakonie.</p></details>
-<details><summary>Gibt es die Formulare nicht kostenlos?</summary><p>Doch, die Formulare selbst sind kostenlos – die Links stehen auch in unserem kostenlosen Leistungs-Check. Die Antrag-Hilfe erklärt dir, wie du sie richtig ausfüllst.</p></details>
+<details><summary>Kostet das etwas?</summary><p>Ja. Die Formulare sind kostenlos und die Antrag-Hilfe auch. Die Links zu den Formularen stehen in jeder Anleitung. Die Antrag-Hilfe erklärt dir, wie du sie richtig ausfüllst.</p></details>
 <details><summary>Wie aktuell ist das?</summary><p>Stand Dezember 2026. Wenn sich Regeln ändern, bringen wir die Anleitungen auf den neuen Stand.</p></details>
 ''' + fill(FOOT, key='antrag')
 
