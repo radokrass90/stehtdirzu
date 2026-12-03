@@ -26,8 +26,8 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebApplication","@id":"https://stehtdirzu.de/2027/#app","name":"2027-Check","url":"https://stehtdirzu.de/2027/","applicationCategory":"FinanceApplication","operatingSystem":"Alle (im Browser)","inLanguage":"de-DE","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"isPartOf":{"@id":"https://stehtdirzu.de/#website"},"description":"Zeigt in 1 Minute, welche Änderungen 2027 dich betreffen und wie viel Euro im Monat du dadurch ungefähr mehr oder weniger hast."},
 {"@type":"FAQPage","@id":"https://stehtdirzu.de/2027/#faq","mainEntity":[
-{"@type":"Question","name":"Was ändert sich 2027 beim Geld?","acceptedAnswer":{"@type":"Answer","text":"Ab 1. Januar 2027 steigen der Mindestlohn auf 14,60 Euro und die Minijob-Grenze auf 633 Euro. Das Deutschlandticket kostet 66,80 Euro. Die Stromsteuer sinkt auf 0,1 Cent pro Kilowattstunde. Zuzahlungen für Medikamente steigen auf 7,50 bis 15 Euro. Kinder der Jahrgänge 2020 und 2021 bekommen die Frühstart-Rente. Geplant, aber noch nicht beschlossen: Kindergeld 267 Euro, ein höherer Grundfreibetrag und ein höherer Pflegebeitrag für Kinderlose."}},
-{"@type":"Question","name":"Wie hoch ist das Kindergeld 2027?","acceptedAnswer":{"@type":"Answer","text":"Geplant sind 267 Euro pro Kind und Monat, 8 Euro mehr als 2026. Das Gesetz (Einkommensteuerreformgesetz 2027) ist noch nicht beschlossen. Bis dahin gelten 259 Euro."}},
+{"@type":"Question","name":"Was ändert sich 2027 beim Geld?","acceptedAnswer":{"@type":"Answer","text":"Ab 1. Januar 2027 steigen der Mindestlohn auf 14,60 Euro und die Minijob-Grenze auf 633 Euro. Das Deutschlandticket kostet 66,80 Euro. Die Stromsteuer sinkt auf 0,1 Cent pro Kilowattstunde. Zuzahlungen für Medikamente steigen auf 7,50 bis 15 Euro. Kinder der Jahrgänge 2020 und 2021 bekommen die Frühstart-Rente. Dazu kommen Kindergeld 267 Euro, ein höherer Grundfreibetrag und ein höherer Pflegebeitrag für Kinderlose. Welche Änderung schon beschlossen ist, steht im Überblick auf stehtdirzu.de/2027."}},
+{"@type":"Question","name":"Wie hoch ist das Kindergeld 2027?","acceptedAnswer":{"@type":"Answer","text":"267 Euro pro Kind und Monat, 8 Euro mehr als 2026. Die Erhöhung steht im Einkommensteuerreformgesetz 2027. Ob es schon beschlossen ist, zeigt die Markierung im Überblick auf stehtdirzu.de/2027. Bis dahin gelten 259 Euro."}},
 {"@type":"Question","name":"Wie hoch ist der Mindestlohn 2027?","acceptedAnswer":{"@type":"Answer","text":"14,60 Euro brutto pro Stunde ab 1. Januar 2027, vorher 13,90 Euro. Die Minijob-Grenze steigt dadurch auf 633 Euro im Monat."}},
 {"@type":"Question","name":"Was kostet das Deutschlandticket 2027?","acceptedAnswer":{"@type":"Answer","text":"66,80 Euro im Monat ab Januar 2027, vorher 63 Euro. Das sind 45,60 Euro mehr im Jahr."}},
 {"@type":"Question","name":"Wann und wie stark steigt die Rente 2027?","acceptedAnswer":{"@type":"Answer","text":"Die Renten steigen zum 1. Juli 2027. Laut Rentenversicherungsbericht 2026 sind etwa 4,1 Prozent zu erwarten. Der genaue Wert wird erst im Frühjahr 2027 festgelegt."}},
@@ -114,6 +114,16 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .foot{border-top:1px solid var(--line);margin-top:32px;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;font-size:15px;color:var(--mute)}
 .foot a{color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(min-width:1040px){
+  .wrap{max-width:1160px;display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);column-gap:56px;align-items:start}
+  .brand,.new27,.foot{grid-column:1/-1}
+  .new27{width:max-content}
+  #app{grid-column:1;grid-row:2}
+  .info{grid-column:2;grid-row:2;margin-top:0;padding:24px 28px;border:2px solid var(--line);border-radius:18px;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;font-size:16px;scrollbar-width:thin}
+  .info h2{font-size:19px}.info summary{font-size:16px}.info details p{font-size:15px}
+  .pick:hover,.chip:hover,.back:hover{border-color:var(--ink)}
+  .go:hover{opacity:.9}
+}
 @media(prefers-reduced-motion:reduce){.card{animation:none}.bar i{transition:none}}
 @media print{.top,.bar,.again,.nav,.info,.foot{display:none!important}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
@@ -163,13 +173,13 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 
     <h2>Häufige Fragen</h2>
     <details><summary>Wie rechnet der 2027-Check?</summary><p>Er nimmt nur die Änderungen, die zu deinen Antworten passen, und rechnet sie in Euro pro Monat um. Beim Lohn ist es eine grobe Schätzung. „Sicher“ zählt nur beschlossene Änderungen. „Wenn alles kommt“ zählt auch Geplantes und Prognosen dazu.</p></details>
-    <details><summary>Warum ist das Kindergeld nur „geplant“?</summary><p>Die 267 € stehen im Einkommensteuerreformgesetz 2027. Der Bundestag hat es am 8. Oktober 2026 in erster Lesung beraten, beschlossen ist es noch nicht. Bis dahin bleiben es 259 €.</p></details>
+    <details><summary>Was heißt „geplant“?</summary><p>Die Regierung will die Änderung, aber Bundestag oder Bundesrat haben noch nicht endgültig zugestimmt. Bis dahin gilt der alte Wert. Sobald ein Gesetz beschlossen ist, ändern wir die Markierung auf „Beschlossen“.</p></details>
     <details><summary>Muss ich für die Frühstart-Rente etwas tun?</summary><p>Nein, ein Antrag ist nicht nötig. Du kannst aber ein Depot bei einem Anbieter wählen. Sonst legt die Bundesbank das Geld an.</p></details>
     <details><summary>Wann darf ich die Krankenkasse wechseln?</summary><p>Wenn deine Kasse den Zusatzbeitrag erhöht, darfst du bis zum Ende des Monats kündigen, in dem der neue Beitrag zum ersten Mal gilt. Bei einer Erhöhung zum 1. Januar 2027 also bis Ende Januar. Prüfe den Beitrag deiner Kasse selbst auf ihrer Website.</p></details>
     <details><summary>Werden meine Angaben gespeichert?</summary><p>Nein. Alles wird nur in deinem Browser gerechnet. Nichts wird gespeichert oder verschickt.</p></details>
     <p class="small">Keine Rechts- oder Steuerberatung. Alle Angaben ohne Gewähr. Mehr Geld findest du im <a href="/">Leistungs-Check: Kindergeld, Kinderzuschlag, Wohngeld</a>.</p>
   </section>
-  <footer class="foot"><a href="/">Leistungs-Check</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><span>© 2026 AKRK Webs</span></footer>
+  <footer class="foot"><a href="/">Leistungs-Check</a><a href="/antrag-hilfe/">Antrag-Hilfe</a><a href="/budget/">Familien-Budget</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><span>© 2026 AKRK Webs</span></footer>
 </main>
 <script>
 {

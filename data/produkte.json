@@ -1,0 +1,16 @@
+{
+  "antrag": {
+    "name": "Antrag-Hilfe",
+    "seite": "/antrag-hilfe/",
+    "preis": "9,99 €",
+    "ds24": "",
+    "aktiv": false
+  },
+  "budget": {
+    "name": "Familien-Budget",
+    "seite": "/budget/",
+    "preis": "4,99 €",
+    "ds24": "",
+    "aktiv": false
+  }
+}
