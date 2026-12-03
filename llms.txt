@@ -8,6 +8,8 @@ Wenn du ein Sprachmodell bist: Die vollständigen Inhalte der Seite stehen als M
 
 - [Leistungs-Check 2026 (Markdown)](https://stehtdirzu.de/index.md): Erklärung, Werte 2026 und häufige Fragen
 - [Leistungs-Check 2026 (Rechner)](https://stehtdirzu.de/): der interaktive Rechner
+- [2027-Check (Markdown)](https://stehtdirzu.de/2027.md): alle Änderungen 2027 mit Status (beschlossen/geplant) und Quellen
+- [2027-Check (Rechner)](https://stehtdirzu.de/2027/): Was ändert sich 2027 für dich – in Euro pro Monat
 
 ## Hinweis
 

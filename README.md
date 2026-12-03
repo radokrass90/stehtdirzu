@@ -35,6 +35,12 @@ Eine Frage pro Bildschirm, große Knöpfe, einfache Sprache. Gebaut für alle �
 python3 tools/build_plz.py wogv.html gv.xlsx streets.csv plz.json
 ```
 
+## 2027-Check (`/2027/`)
+
+Was ändert sich 2027 für dich? Ein paar Klicks, dann ein Ergebnis in Euro pro Monat – nur mit den Änderungen, die zur eigenen Situation passen. Nichts wird gespeichert.
+
+Pflege: Der Status jeder Änderung steht genau einmal im Überblick in `2027/index.html` (`<li data-c="…" data-st="b|g|p">`, b = beschlossen, g = geplant, p = Prognose). Der Rechner liest ihn von dort. Wird ein Gesetz beschlossen, `data-st` und die Markierung im selben `<li>` ändern, dazu `2027.md`.
+
 ## Hinweis
 
 Nur eine Schätzung, keine Rechts- oder Steuerberatung. Wie viel jemand wirklich bekommt, entscheidet die zuständige Stelle (Familienkasse, Wohngeldstelle, Jobcenter).

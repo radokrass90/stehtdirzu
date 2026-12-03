@@ -133,6 +133,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 details{margin-top:8px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 details ul{padding-left:20px;font-size:15px;color:var(--mute)}
 .again{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.new27{display:flex;gap:6px;align-items:center;min-height:48px;padding:10px 16px;margin:-6px 0 22px;border:2px solid var(--ink);border-radius:12px;color:var(--ink);text-decoration:none;font-size:16px;font-weight:600}.new27 b{font-weight:800}
 .card{animation:in .25s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .okbox{display:flex;gap:10px;align-items:center;margin:4px 0 8px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;font-weight:700}
@@ -150,7 +151,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:4px 0 10
 @media(prefers-reduced-motion:reduce){.card{animation:none}.bar i,.wwbar i{transition:none}}
 @media print{
   body{background:#fff;color:#000;font-size:14px}
-  .top,.bar,.again,.nav,.info,.foot,.noprint,.alinks,select,.tip .dot,details{display:none!important}
+  .top,.bar,.again,.nav,.info,.foot,.new27,.noprint,.alinks,select,.tip .dot,details{display:none!important}
   .wrap{max-width:none;padding:0}
   .card{animation:none}
   .box{border:1px solid #999;break-inside:avoid;padding:12px 14px;margin-bottom:10px}
@@ -164,6 +165,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:4px 0 10
 <body>
 <main class="wrap">
   <header class="brand"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ffd84a"/><g fill="none" stroke="#101418" stroke-width="5.5" stroke-linecap="round"><path d="M44.6 21.4 A15 15 0 1 0 44.6 42.6"/><path d="M14 28.5 H35 M14 36 H32"/></g></svg>stehtdirzu<span class="tld">.de</span></header>
+  <a class="new27" href="/2027/"><b>Neu:</b> Was ändert sich 2027 für dich? <span aria-hidden="true">→</span></a>
   <div id="app"><noscript><h1>Welches Geld steht dir zu?</h1><p class="hint">Der Leistungs-Check braucht JavaScript. Bitte schalte es im Browser ein. Unten findest du die wichtigsten Antworten.</p></noscript></div>
 
   <section class="info" aria-labelledby="info-h">
